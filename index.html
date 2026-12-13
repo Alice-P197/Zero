@@ -55,6 +55,25 @@ body { background: var(--p-bg); }
     radial-gradient(80% 70% at 50% 120%, rgb(232 185 106 / .16), transparent 70%),
     radial-gradient(40% 50% at 84% 10%, rgb(147 241 247 / .08), transparent 70%),
     #0b0a08; }
+/* the frame fades only at its last 28px: the window's story (bar, question, tools, answer, metrics)
+   has to stand whole above the fade and above the hero's foot */
+.hero--centred .hero__window { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent); }
+/* a short desktop window (1440x810, 1366x768, 1280x720): tighten the words so the whole product
+   window fits in the first screen instead of being cut by the hero's clip */
+@media (min-width: 1024px) and (max-height: 880px) {
+  .hero--centred { --hgap: 24px; --hpadb: 32px; }
+  .hero--centred .hero__c { gap: 12px; }
+  .hero--centred h1 { font-size: clamp(40px, 4.4vw, 64px); }
+  .hero--centred .hero__lead { font-size: 17px; max-width: 56ch; }
+  .hero--centred .hero__window { min-height: 280px; margin-top: 20px;
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 14px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 14px), transparent); }
+  .hero--centred .hero__window > .ly-piece { top: 16px; }
+}
+@media (min-width: 1024px) and (max-height: 760px) {
+  .hero--centred { --hgap: 16px; --hpadb: 24px; }
+  .hero--centred h1 { font-size: clamp(40px, 4vw, 56px); }
+  .hero--centred .hero__lead { font-size: 16px; max-width: 62ch; }
+}
 
 
 /* ---- the app window used in the hero and the product section ---- */
@@ -304,6 +323,12 @@ body { background: var(--p-bg); }
 .section-orb--download { right: -18%; top: -10%; width: min(46vw, 560px); opacity: .1; }
 #capabilities, #download { position: relative; overflow: hidden; }
 footer .close__word { font-size: clamp(56px, 9vw, 128px); margin-top: var(--s-6); overflow: visible; }
+/* narrow card copy and the footer line: even the lines so no two-character tail ("归档。") is left alone */
+.card > p, .footer__lede { text-wrap: balance; }
+/* a tall desktop: the hero line holds two even lines instead of a typed-out third ("PowerShell 7。") */
+@media (min-width: 1024px) and (min-height: 881px) {
+  .hero--centred .hero__lead { max-width: 700px; }
+}
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
@@ -356,7 +381,7 @@ footer .close__word { font-size: clamp(56px, 9vw, 128px); margin-top: var(--s-6)
 
   <section class="section" id="product" aria-labelledby="product-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="product-h">从任务到工作台</h2><p class="t-lead">会话、文件、图表与控件放在同一块液态 UI；后续修改只打补丁，界面状态保留。</p></div>
+      <div class="section-head"><h2 id="product-h">从任务到工作台</h2><p class="t-lead">会话、文件、图表与控件放在同一块液态 UI；修改只打补丁，状态保留。</p></div>
       <div class="z-window z-app" data-visual role="img" aria-label="Zero 的会话列表与液态 UI 素材浏览工作台">
         <div class="z-rail" aria-hidden="true">
           <div class="z-rail-top"><b>会话</b><span class="sp"></span><span>4</span></div>
