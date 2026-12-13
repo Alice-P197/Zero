@@ -12,8 +12,8 @@ Zero 是一个 Windows 桌面 AI 智能体。它没有把能力关在聊天窗�
 
 | 版本 | 文件 | 说明 |
 | --- | --- | --- |
-| 安装版 | [`Zero-Setup.exe`](https://github.com/Alice-P197/Zero/releases/latest/download/Zero-Setup.exe) | 安装到本机，创建开始菜单和桌面快捷方式，可从 Windows 设置中卸载 |
-| 便携版 | [`Zero-Portable.exe`](https://github.com/Alice-P197/Zero/releases/latest/download/Zero-Portable.exe) | 单个 exe，双击运行，不写安装目录，适合移动硬盘或临时机器 |
+| 安装版（约 677 MB） | [`Zero-Setup.exe`](https://github.com/Alice-P197/Zero/releases/latest/download/Zero-Setup.exe) | 安装到本机，创建开始菜单和桌面快捷方式，可从 Windows 设置中卸载 |
+| 便携版（约 677 MB） | [`Zero-Portable.exe`](https://github.com/Alice-P197/Zero/releases/latest/download/Zero-Portable.exe) | 单个 exe，双击运行，不写安装目录，适合移动硬盘或临时机器 |
 | 校验 | [`SHA256SUMS.txt`](https://github.com/Alice-P197/Zero/releases/latest/download/SHA256SUMS.txt) | 两个安装包的 SHA256 |
 
 系统要求：Windows 10 / Windows 11，64 位。首次启动需要配置你自己的模型 API Key。
