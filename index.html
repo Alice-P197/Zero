@@ -40,7 +40,7 @@
 }
 body { background: var(--p-bg); }
 .hero__window .z-window { animation: z-float 7.5s ease-in-out infinite; }
-@keyframes z-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes z-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -5px; } }
 .hero--centred::before { animation: orb-breathe 9s ease-in-out infinite; }
 @keyframes orb-breathe { 0%, 100% { opacity: .28; transform: scale(1); } 50% { opacity: .36; transform: scale(1.025); } }
 
@@ -163,14 +163,19 @@ body { background: var(--p-bg); }
 .z-pipe-meta span:first-child { color: #e8b96a; }
 .z-pipe-band { margin-top: 24px; padding: 18px 24px 14px; background: #0c0b08; border: 1px solid rgb(245 241 232 / .12); border-radius: 14px; }
 .z-pipe-band .z-pipe { margin-top: 0; }
+/* the tools section is two screens in the rhythm, but its content is about one and a half: let it end
+   with its last block instead of leaving a dead band before the light optics section */
+@media (min-width: 1024px) {
+  main > #capabilities { height: auto; min-height: 100svh; }
+}
 /* ---- optics band ---- */
 #optics { --padt: 96px; --padb: 56px; }
 #optics .section-head h2 { max-width: 18ch; }
 .optics-grid { align-items: start; margin-top: 32px; }
-.optics-copy p { margin: 0 0 20px; color: #55524d; max-width: 34ch; }
-.optics-facts { display: grid; gap: 0; border-top: 1px solid rgb(7 6 4 / .14); }
-.optics-facts span { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid rgb(7 6 4 / .14); font-size: 14px; color: #55524d; }
-.optics-facts b { font: 500 13px/1 var(--font-mono); color: #070604; }
+.optics-copy p { margin: 0 0 20px; color: #cfc8ba; max-width: 34ch; }
+.optics-facts { display: grid; gap: 0; border-top: 1px solid rgb(245 241 232 / .14); }
+.optics-facts span { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid rgb(245 241 232 / .14); font-size: 14px; color: #a39c8d; }
+.optics-facts b { font: 500 13px/1 var(--font-mono); color: #f5f1e8; }
 .optics-board { background: #0c0b08; border: 1px solid rgb(245 241 232 / .18); border-radius: 16px; overflow: hidden; color: #f5f1e8; box-shadow: 0 30px 80px -50px rgb(0 0 0 / .8); }
 .optics-board-bar { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px; border-bottom: 1px solid rgb(245 241 232 / .1); background: #14110c; }
 .optics-board-bar b { font-weight: 500; font-size: 12px; } .optics-board-bar .sp { flex: 1; }
@@ -302,9 +307,6 @@ footer .close__word { font-size: clamp(56px, 9vw, 128px); margin-top: var(--s-6)
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="assets/moments/moments.js">
-<link rel="modulepreload" href="assets/moments/lib.js">
-<link rel="modulepreload" href="assets/moments/line-carries-colour/moment.js">
 </head>
 <body>
 <header class="nav nav--centre">
@@ -395,7 +397,6 @@ footer .close__word { font-size: clamp(56px, 9vw, 128px); margin-top: var(--s-6)
           </div>
         </div>
       </div>
-    </div>
   </section>
 
   <section class="section" id="capabilities" style="--h: 2; --hm: 2" aria-labelledby="capabilities-h">
@@ -452,7 +453,7 @@ footer .close__word { font-size: clamp(56px, 9vw, 128px); margin-top: var(--s-6)
     </div>
   </section>
 
-  <section class="section ground-inverse" id="optics" data-moment="line-carries-colour" data-moment-opts='{"from": "base"}' aria-labelledby="optics-h">
+  <section class="section" id="optics" aria-labelledby="optics-h">
     <div class="wrap">
       <div class="section-head"><h2 id="optics-h">光学设计工作台</h2></div>
       <div class="grid optics-grid">
@@ -496,7 +497,6 @@ footer .close__word { font-size: clamp(56px, 9vw, 128px); margin-top: var(--s-6)
               <div class="z-transport"><button class="z-play" type="button" aria-label="暂停" data-play>❚❚</button><span class="z-timeline"><i data-timeline style="--w:0%"></i></span><span data-time>00:00 / 00:08</span></div>
             </div>
           </div>
-        </div></div>
         </div></div>
       </div>
     </div>
