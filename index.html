@@ -39,6 +39,11 @@
   --ly-scale: 0.98;
 }
 body { background: var(--p-bg); }
+.hero__window .z-window { animation: z-float 7.5s ease-in-out infinite; }
+@keyframes z-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+.hero--centred::before { animation: orb-breathe 9s ease-in-out infinite; }
+@keyframes orb-breathe { 0%, 100% { opacity: .28; transform: scale(1); } 50% { opacity: .36; transform: scale(1.025); } }
+
 .hero--centred { position: relative; overflow: hidden; }
 .hero--centred::before { content: ""; position: absolute; inset: -12% -10%; background: url("assets/orb.jpg") 50% 58% / min(86vw, 980px) no-repeat; opacity: .3; -webkit-mask-image: radial-gradient(ellipse at 50% 56%, #000 18%, transparent 67%); mask-image: radial-gradient(ellipse at 50% 56%, #000 18%, transparent 67%); pointer-events: none; }
 .hero--centred::after { content: ""; position: absolute; inset: auto 18% -18% 18%; height: 44%; background: radial-gradient(ellipse at 50% 50%, rgb(232 185 106 / .17), transparent 68%); pointer-events: none; }
@@ -286,6 +291,7 @@ body { background: var(--p-bg); }
 }
 @media (prefers-reduced-motion: reduce) {
   .z-timeline i { transition: none; }
+  .hero__window .z-window, .hero--centred::before { animation: none !important; }
 }
 .section-orb { position: absolute; right: -12%; top: 8%; width: min(56vw, 720px); opacity: .12; pointer-events: none; -webkit-mask-image: radial-gradient(circle, #000 30%, transparent 70%); mask-image: radial-gradient(circle, #000 30%, transparent 70%); }
 .section-orb--download { right: -18%; top: -10%; width: min(46vw, 560px); opacity: .1; }
