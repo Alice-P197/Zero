@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software" data-radius="soft" data-buttons="pill" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zero：Windows 桌面 AI 智能体，会构建液态 UI 与光学工作台</title>
+<meta name="description" content="Zero 是 Windows 上的桌面智能体：用语音或文字驱动工具链，现场生成可操作的液态 UI，并用 Optiland 完成镜头设计与分析。安装包自带运行环境。">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Zero：会动手的 Windows 桌面智能体">
+<meta property="og:description" content="一条指令变成可操作的工作台。自带 Python、Optiland 与 PowerShell 7，下载即用。">
+<meta property="og:image" content="https://alice-p197.github.io/Zero/assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://alice-p197.github.io/Zero/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#070604">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wdth,wght@85..100,400..700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #070604; --p-surface: #12100c; --p-ink: #f5f1e8; --p-muted: #87847d;
+  --p-accent: #e8b96a; --p-accent-ink: #070604; --p-action: #e8b96a; --p-action-ink: #070604;
+  --p-inv-bg: #f5f1e8; --p-inv-surface: #e1ded5; --p-inv-ink: #070604; --p-inv-muted: #55524d;
+  --p-inv-accent: #070604; --p-inv-accent-ink: #f5f1e8; --p-inv-action: #070604; --p-inv-action-ink: #f5f1e8;
+  --font-display: "IBM Plex Sans", "Noto Sans SC", system-ui, sans-serif;
+  --font-text: "IBM Plex Sans", "Noto Sans SC", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", "Noto Sans SC", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.025em;
+  --display-tracking-xl: -0.035em;
+  --ly-scale: 0.98;
+}
+body { background: var(--p-bg); }
+.hero--centred { position: relative; overflow: hidden; }
+.hero--centred::before { content: ""; position: absolute; inset: -12% -10%; background: url("assets/orb.jpg") 50% 58% / min(86vw, 980px) no-repeat; opacity: .3; -webkit-mask-image: radial-gradient(ellipse at 50% 56%, #000 18%, transparent 67%); mask-image: radial-gradient(ellipse at 50% 56%, #000 18%, transparent 67%); pointer-events: none; }
+.hero--centred::after { content: ""; position: absolute; inset: auto 18% -18% 18%; height: 44%; background: radial-gradient(ellipse at 50% 50%, rgb(232 185 106 / .17), transparent 68%); pointer-events: none; }
+.hero--centred > .wrap { position: relative; z-index: 1; }
+.hero--centred h1 { font-size: clamp(44px, 5.5vw, 78px); line-height: 1.04; letter-spacing: var(--display-tracking-xl); max-width: 13ch; }
+.hero--centred .hero__window { min-height: 320px; }
+.hero__window { --ground-bg: #0b0a08; --ground-surface: #14110c; --ground-ink: #f5f1e8; --ground-muted: #87847d; --ground-accent: #e8b96a;
+  background:
+    radial-gradient(80% 70% at 50% 120%, rgb(232 185 106 / .16), transparent 70%),
+    radial-gradient(40% 50% at 84% 10%, rgb(147 241 247 / .08), transparent 70%),
+    #0b0a08; }
+
+
+/* ---- the app window used in the hero and the product section ---- */
+.z-window { --z-line: rgb(245 241 232 / .12); --z-line-2: rgb(245 241 232 / .2); --z-panel: #12100c; --z-panel-2: #0c0b08;
+  color: #f5f1e8; background: #0c0b08; border: 1px solid var(--z-line-2); border-radius: 16px; overflow: hidden;
+  box-shadow: 0 30px 90px -40px rgb(0 0 0 / .9), inset 0 1px 0 rgb(255 255 255 / .06); font-size: 13px; line-height: 1.45; }
+.z-bar { height: 38px; display: flex; align-items: center; gap: 10px; padding: 0 14px; background: #14110c; border-bottom: 1px solid var(--z-line); color: #c9c2b4; }
+.z-dots { display: flex; gap: 5px; margin-right: 2px; } .z-dots i { width: 7px; height: 7px; border-radius: 50%; background: rgb(245 241 232 / .22); }
+.z-bar b { font-weight: 500; color: #f5f1e8; } .z-bar .sp { flex: 1; } .z-bar .mono { font: 400 11px/1 var(--font-mono); color: #87847d; }
+.z-hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); height: 246px; }
+.z-chat { padding: 18px 20px; display: grid; align-content: start; gap: 10px; border-right: 1px solid var(--z-line); }
+.z-msg { max-width: 92%; padding: 9px 12px; border-radius: 12px; color: #f5f1e8; background: #1b1710; border: 1px solid rgb(245 241 232 / .08); }
+.z-msg.me { margin-left: auto; background: #2a2114; border-color: rgb(232 185 106 / .25); }
+.z-tool { display: grid; gap: 5px; padding: 2px 0; font: 400 11px/1.5 var(--font-mono); color: #a39c8d; }
+.z-tool span { display: flex; gap: 8px; align-items: baseline; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.z-tool b { color: #e8b96a; font-weight: 500; }
+.z-tool em { color: #73d2b6; font-style: normal; margin-left: auto; }
+.z-answer { color: #ded8cb; }
+.z-mini { padding: 14px 16px; display: grid; align-content: start; gap: 10px; background: #0a0907; }
+.z-mini-head { display: flex; align-items: center; gap: 8px; font: 500 11px/1 var(--font-mono); color: #87847d; letter-spacing: .02em; }
+.z-mini-head b { color: #f5f1e8; font-weight: 500; }
+.z-mini-head .z-live { margin-left: auto; color: #73d2b6; }
+.z-mini-canvas { width: 100%; height: 116px; display: block; border-radius: 8px; background: #0d0c09; border: 1px solid var(--z-line); }
+.z-mini-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.z-mini-metrics span { padding: 7px 8px; border-radius: 7px; background: #14110c; border: 1px solid var(--z-line); font: 400 10px/1.35 var(--font-mono); color: #87847d; }
+.z-mini-metrics b { display: block; margin-top: 3px; color: #f5f1e8; font-weight: 500; }
+
+/* ---- app frame section ---- */
+.z-app { display: grid; grid-template-columns: minmax(0, 4.4fr) minmax(0, 7.6fr); height: 548px; }
+.z-rail { border-right: 1px solid var(--z-line); background: #0b0a07; padding: 12px; display: grid; align-content: start; gap: 4px; }
+.z-rail-top { display: flex; align-items: center; gap: 8px; padding: 2px 4px 10px; color: #87847d; font: 500 11px/1 var(--font-mono); }
+.z-rail-top b { color: #f5f1e8; font-weight: 500; }
+.z-session { display: grid; grid-template-columns: 24px 1fr auto; gap: 2px 8px; align-items: center; padding: 8px; border-radius: 9px; color: #cfc8ba; }
+.z-session.on { background: #1b1710; box-shadow: inset 0 0 0 1px rgb(232 185 106 / .18); }
+.z-session i { grid-row: 1 / span 2; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: #2a2114; color: #e8b96a; font: 500 10px/1 var(--font-mono); font-style: normal; }
+.z-session b { font-weight: 500; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.z-session time { font: 400 10px/1 var(--font-mono); color: #6e6a61; }
+.z-session span { grid-column: 2 / -1; font-size: 11px; color: #777267; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.z-work { padding: 0; background: #0c0b08; min-width: 0; }
+.z-work-bar { height: 48px; display: flex; align-items: center; gap: 8px; padding: 0 16px; border-bottom: 1px solid var(--z-line); }
+.z-work-bar b { font-weight: 500; }
+.z-work-bar .mono { font: 400 10px/1 var(--font-mono); color: #87847d; }
+.z-work-bar .sp { flex: 1; }
+.z-chip { height: 26px; padding: 0 9px; display: inline-flex; align-items: center; border-radius: 99px; background: #1a1610; border: 1px solid var(--z-line); font: 500 10px/1 var(--font-mono); color: #cfc8ba; }
+.z-chip.accent { color: #e8b96a; border-color: rgb(232 185 106 / .3); }
+.z-work-body { display: grid; grid-template-columns: minmax(0, 1fr) 238px; gap: 0; height: 499px; }
+.z-canvas-wrap { padding: 14px 16px; min-width: 0; display: grid; grid-template-rows: 1fr auto; gap: 10px; }
+.z-canvas { width: 100%; height: 300px; display: block; border-radius: 9px; background: #080705; border: 1px solid var(--z-line); }
+.z-thumbs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.z-thumb { min-height: 92px; border-radius: 8px; border: 1px solid var(--z-line); padding: 8px; display: flex; flex-direction: column; justify-content: flex-end; gap: 3px; color: #f5f1e8; background: #1a1610; overflow: hidden; position: relative; }
+.z-thumb::before { content: ""; position: absolute; inset: 0; background: var(--tone); opacity: .6; }
+.z-thumb span, .z-thumb b { position: relative; z-index: 1; } .z-thumb b { font-size: 11px; font-weight: 500; } .z-thumb span { font: 400 9px/1 var(--font-mono); color: rgb(245 241 232 / .7); }
+.z-inspector { border-left: 1px solid var(--z-line); padding: 14px 14px; display: grid; align-content: start; gap: 12px; background: #0a0907; }
+.z-inspector h4 { margin: 0; font: 500 11px/1 var(--font-mono); color: #87847d; }
+.z-kv { display: grid; gap: 0; }
+.z-kv span { display: flex; justify-content: space-between; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--z-line); font-size: 11px; color: #87847d; }
+.z-kv b { font: 500 11px/1 var(--font-mono); color: #f5f1e8; }
+.z-tool-stack { display: grid; gap: 6px; }
+.z-tool-stack span { display: flex; gap: 7px; align-items: center; padding: 7px 8px; border-radius: 6px; background: #14110c; border: 1px solid var(--z-line); font: 400 10px/1.3 var(--font-mono); color: #c9c2b4; }
+.z-tool-stack em { font-style: normal; color: #73d2b6; margin-left: auto; }
+
+/* ---- bento ---- */
+#capabilities .card { --c-text: #cfc8ba; }
+#capabilities .panel { --p-h: 360px; background: #0c0b08; border: 1px solid rgb(245 241 232 / .1); }
+#capabilities .panel::before { display: none; }
+#capabilities .card { background: #100e0a; border-color: rgb(245 241 232 / .1); }
+#capabilities .panel { margin-top: 24px; border-radius: 12px; overflow: hidden; }
+.z-frag { padding: 16px; height: 100%; color: #f5f1e8; font-size: 12px; }
+.z-frag-head { display: flex; align-items: center; gap: 8px; font: 500 10px/1 var(--font-mono); color: #87847d; margin-bottom: 12px; }
+.z-frag-head b { color: #f5f1e8; font-weight: 500; } .z-frag-head .sp { flex: 1; }
+.z-trace { display: grid; gap: 0; }
+.z-trace-row { display: grid; grid-template-columns: 18px 92px minmax(0, 1fr) 44px; gap: 8px; align-items: center; padding: 7px 0; border-bottom: 1px solid rgb(245 241 232 / .08); font: 400 11px/1.3 var(--font-mono); color: #b8b1a4; }
+.z-trace-row :is(b, span) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.z-trace-row:last-child { border-bottom: 0; }
+.z-trace-row i { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgb(245 241 232 / .2); display: grid; place-items: center; font-style: normal; font-size: 9px; color: #73d2b6; }
+.z-trace-row b { color: #f5f1e8; font-weight: 500; } .z-trace-row time { color: #a39c8d; font-size: 10px; }
+.z-desktop { position: relative; height: 100%; border-radius: 8px; background: linear-gradient(135deg, #1c1710, #0a0907 70%); overflow: hidden; }
+.z-desktop-window { position: absolute; left: 26px; top: 36px; right: 22px; height: 150px; border-radius: 8px; border: 1px solid rgb(245 241 232 / .16); background: #12100c; padding: 10px; }
+.z-desktop-window .bar { height: 6px; border-radius: 3px; background: rgb(245 241 232 / .12); margin-bottom: 8px; }
+.z-desktop-window .row { height: 5px; border-radius: 3px; background: rgb(245 241 232 / .08); margin-bottom: 6px; }
+.z-desktop-window .row:nth-child(2) { width: 70%; } .z-desktop-window .row:nth-child(3) { width: 46%; }
+.z-cursor { position: absolute; left: 62%; top: 50%; width: 16px; height: 20px; filter: drop-shadow(0 2px 3px rgb(0 0 0 / .6)); }
+.z-cursor::before { content: ""; display: block; width: 0; height: 0; border-left: 10px solid #f5f1e8; border-top: 14px solid transparent; transform: rotate(-18deg); }
+.z-click-ring { position: absolute; left: calc(62% + 7px); top: calc(50% + 8px); width: 28px; height: 28px; border: 1px solid #e8b96a; border-radius: 50%; opacity: .65; }
+.z-files { display: grid; gap: 2px; }
+.z-file { display: grid; grid-template-columns: 24px 1fr auto; gap: 7px; align-items: center; padding: 7px 0; border-bottom: 1px solid rgb(245 241 232 / .07); font-size: 11px; }
+.z-file:last-child { border-bottom: 0; } .z-file i { width: 22px; height: 24px; border-radius: 4px; background: #221b11; border: 1px solid rgb(232 185 106 / .22); display: grid; place-items: center; font: 500 8px/1 var(--font-mono); color: #e8b96a; font-style: normal; }
+.z-file b { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .z-file span { font: 400 9px/1 var(--font-mono); color: #a39c8d; }
+.z-search { display: grid; gap: 8px; }
+.z-searchbox { height: 32px; border-radius: 7px; border: 1px solid rgb(245 241 232 / .18); background: #14110c; display: flex; align-items: center; padding: 0 10px; font: 400 11px/1 var(--font-mono); color: #87847d; }
+.z-hit { padding: 8px; border-radius: 7px; background: #14110c; border: 1px solid rgb(245 241 232 / .08); }
+.z-hit b { display: block; font-size: 11px; font-weight: 500; margin-bottom: 3px; } .z-hit span { font-size: 10px; color: #87847d; line-height: 1.4; }
+.z-hit em { font-style: normal; color: #e8b96a; }
+.z-skills { display: grid; gap: 6px; }
+.z-skill { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 8px; border-radius: 7px; background: #14110c; border: 1px solid rgb(245 241 232 / .08); font-size: 11px; }
+.z-skill b { font-weight: 500; } .z-skill span { margin-left: auto; font: 400 9px/1 var(--font-mono); color: #73d2b6; }
+.z-skill .dot { width: 16px; height: 16px; border-radius: 50%; background: #2a2114; border: 1px solid rgb(232 185 106 / .25); }
+
+.z-pipe { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; border-top: 1px solid rgb(245 241 232 / .12); margin-top: 4px; }
+.z-pipe-step { position: relative; padding: 18px 16px 14px 0; display: grid; gap: 5px; border-right: 1px solid rgb(245 241 232 / .1); }
+.z-pipe-step:last-child { border-right: 0; }
+.z-pipe-step i { font: 500 10px/1 var(--font-mono); color: #e8b96a; font-style: normal; }
+.z-pipe-step b { font-size: 14px; font-weight: 500; color: #f5f1e8; }
+.z-pipe-step span { font-size: 11px; color: #a39c8d; line-height: 1.4; }
+.z-pipe-meta { display: flex; gap: 18px; margin-top: 16px; font: 400 10px/1.4 var(--font-mono); color: #87847d; }
+.z-pipe-meta span:first-child { color: #e8b96a; }
+.z-pipe-band { margin-top: 24px; padding: 18px 24px 14px; background: #0c0b08; border: 1px solid rgb(245 241 232 / .12); border-radius: 14px; }
+.z-pipe-band .z-pipe { margin-top: 0; }
+/* ---- optics band ---- */
+#optics { --padt: 96px; --padb: 56px; }
+#optics .section-head h2 { max-width: 18ch; }
+.optics-grid { align-items: start; margin-top: 32px; }
+.optics-copy p { margin: 0 0 20px; color: #55524d; max-width: 34ch; }
+.optics-facts { display: grid; gap: 0; border-top: 1px solid rgb(7 6 4 / .14); }
+.optics-facts span { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid rgb(7 6 4 / .14); font-size: 14px; color: #55524d; }
+.optics-facts b { font: 500 13px/1 var(--font-mono); color: #070604; }
+.optics-board { background: #0c0b08; border: 1px solid rgb(245 241 232 / .18); border-radius: 16px; overflow: hidden; color: #f5f1e8; box-shadow: 0 30px 80px -50px rgb(0 0 0 / .8); }
+.optics-board-bar { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px; border-bottom: 1px solid rgb(245 241 232 / .1); background: #14110c; }
+.optics-board-bar b { font-weight: 500; font-size: 12px; } .optics-board-bar .sp { flex: 1; }
+.optics-board-bar .mono { font: 400 10px/1 var(--font-mono); color: #87847d; }
+.optics-tabs { display: flex; gap: 2px; padding: 8px 10px 0; }
+.optics-tab { border: 0; background: none; color: #87847d; font: 500 11px/1 var(--font-mono); min-height: 44px; padding: 0 12px; display: inline-flex; align-items: center; border-bottom: 1px solid transparent; cursor: pointer; }
+.optics-tab[aria-selected="true"] { color: #e8b96a; border-bottom-color: #e8b96a; }
+.optics-stage { position: relative; padding: 4px 10px 10px; }
+.optics-canvas { width: 100%; height: 420px; display: block; border-radius: 8px; background: #080705; }
+.optics-tip { position: absolute; z-index: 3; pointer-events: none; max-width: 240px; padding: 7px 9px; border-radius: 7px; background: #f5f1e8; color: #070604; font: 500 10px/1.45 var(--font-mono); opacity: 0; transform: translateY(4px); transition: opacity .12s var(--ease), transform .12s var(--ease); }
+.optics-tip.on { opacity: 1; transform: none; }
+.optics-readout { display: flex; gap: 14px; padding: 0 4px 3px; font: 400 10px/1.4 var(--font-mono); color: #87847d; }
+.optics-readout b { color: #f5f1e8; font-weight: 500; }
+.optics-foot { display: flex; gap: 12px; flex-wrap: wrap; padding: 12px 14px; border-top: 1px solid rgb(245 241 232 / .1); font: 400 10px/1.4 var(--font-mono); color: #87847d; }
+.optics-foot b { color: #e8b96a; font-weight: 500; }
+
+/* ---- liquid ui ---- */
+.z-videoapp { width: 100%; height: 100%; min-height: 460px; display: grid; grid-template-rows: 40px 1fr 56px; background: #0c0b08; border: 1px solid rgb(245 241 232 / .14); border-radius: 14px; overflow: hidden; color: #f5f1e8; }
+.z-videoapp-bar { display: flex; align-items: center; gap: 8px; padding: 0 14px; border-bottom: 1px solid rgb(245 241 232 / .1); background: #14110c; font: 500 11px/1 var(--font-mono); color: #87847d; }
+.z-videoapp-bar b { color: #f5f1e8; font-weight: 500; } .z-videoapp-bar .sp { flex: 1; }
+.z-videoapp-body { display: grid; grid-template-columns: 188px 1fr; min-height: 0; }
+.z-clip-list { padding: 8px; border-right: 1px solid rgb(245 241 232 / .1); display: grid; align-content: start; gap: 3px; }
+.z-clip { border: 1px solid transparent; background: none; color: #b8b1a4; text-align: left; border-radius: 7px; padding: 7px; display: grid; grid-template-columns: 38px 1fr; gap: 7px; align-items: center; cursor: pointer; font: inherit; }
+.z-clip:hover, .z-clip[aria-pressed="true"] { background: #1b1710; border-color: rgb(232 185 106 / .22); color: #f5f1e8; }
+.z-clip i { width: 38px; height: 30px; border-radius: 5px; background: var(--tone); }
+.z-clip b { font-size: 10px; font-weight: 500; display: block; } .z-clip span { font: 400 9px/1 var(--font-mono); color: #a39c8d; }
+.z-preview { min-width: 0; display: grid; grid-template-rows: 1fr auto; padding: 10px; gap: 8px; }
+.z-screen { position: relative; border-radius: 8px; overflow: hidden; background: var(--tone, linear-gradient(135deg, #2b1c0c, #0b1a16)); border: 1px solid rgb(245 241 232 / .1); }
+.z-screen::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgb(0 0 0 / .55)); }
+.z-screen-label { position: absolute; z-index: 1; left: 12px; bottom: 10px; font-size: 12px; font-weight: 500; }
+.z-screen-badge { position: absolute; z-index: 1; right: 10px; top: 10px; font: 500 9px/1 var(--font-mono); color: #f5f1e8; background: rgb(7 6 4 / .55); padding: 5px 7px; border-radius: 4px; }
+.z-transport { display: flex; align-items: center; gap: 9px; }
+.z-play { width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgb(245 241 232 / .28); background: none; color: #f5f1e8; display: grid; place-items: center; cursor: pointer; }
+.z-play:hover { border-color: #e8b96a; color: #e8b96a; }
+.z-timeline { flex: 1; height: 3px; border-radius: 99px; background: rgb(245 241 232 / .14); overflow: hidden; }
+.z-timeline i { display: block; height: 100%; width: var(--w, 36%); background: #e8b96a; transition: width .3s var(--ease); }
+.z-transport span { font: 400 9px/1 var(--font-mono); color: #87847d; }
+
+/* ---- demos ---- */
+.demo-group { min-height: 0; display: flex; flex-direction: column; align-content: start; }
+.demo-film { margin: 0; }
+.demo-title { margin: 0; font-size: clamp(20px, 1.6vw, 26px); font-weight: 500; letter-spacing: -0.02em; display: flex; align-items: baseline; gap: 12px; }
+.demo-len { font: 400 11px/1 var(--font-mono); color: var(--p-muted); }
+.demo-topics { margin: 8px 0 16px; font: 400 12px/1.5 var(--font-mono); color: var(--p-muted); }
+.demo-film video { display: block; width: 100%; height: 500px; object-fit: cover; background: #080705; border: 1px solid rgb(245 241 232 / .14); border-radius: 14px; }
+.demo-film--concept video { height: 540px; }
+
+/* ---- download ---- */
+.download-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 32px; }
+.download-card { background: #100e0a; border: 1px solid rgb(245 241 232 / .12); border-radius: 14px; padding: 28px; display: grid; gap: 12px; align-content: start; }
+.download-card h3 { margin: 0; font-size: 22px; font-weight: 500; }
+.download-card p { margin: 0; color: #cfc8ba; font-size: 15px; line-height: 1.55; }
+.download-file { font: 500 11px/1.4 var(--font-mono); color: #e8b96a; }
+.download-card .btn { justify-self: start; margin-top: 4px; }
+.download-notes { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 20px; font: 400 10px/1.5 var(--font-mono); color: #87847d; }
+.download-notes b { color: #cfc8ba; font-weight: 500; }
+
+/* ---- runtime strip ---- */
+.runtime-strip { margin-top: 24px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; background: rgb(245 241 232 / .12); border: 1px solid rgb(245 241 232 / .12); border-radius: 12px; overflow: hidden; }
+.runtime-head { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: #14110c; font: 500 10px/1 var(--font-mono); color: #a39c8d; }
+.runtime-head b { color: #e8b96a; font-weight: 500; } .runtime-head span { margin-left: auto; }
+.runtime-row { background: #0c0b08; padding: 12px 14px; display: grid; gap: 3px; font: 400 10px/1.3 var(--font-mono); color: #87847d; }
+.runtime-row b { color: #f5f1e8; font-size: 15px; font-weight: 500; }
+.runtime-row span:last-child { color: #a39c8d; }
+
+/* ---- faq ---- */
+.faq { border-top: 1px solid var(--line); }
+.faq__item { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.faq__item h3 { margin: 0 0 6px; font-size: 16px; font-weight: 500; }
+.faq__item p { margin: 0; color: var(--p-muted); font-size: 15px; line-height: 1.55; max-width: 54ch; }
+
+@media (max-width: 1023px) {
+  .z-hero-grid { height: 266px; }
+  .z-app { height: 480px; grid-template-columns: minmax(0, 1fr); grid-template-rows: 118px minmax(0, 1fr); }
+  .z-rail { border-right: 0; border-bottom: 1px solid var(--z-line); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .z-rail-top { grid-column: 1 / -1; }
+  .z-session:nth-child(n+5) { display: none; }
+  .z-work-body { grid-template-columns: minmax(0, 1fr); height: auto; }
+  .z-inspector { display: none; }
+  .z-canvas { height: 240px; }
+  .optics-copy p { max-width: 60ch; }
+}
+@media (max-width: 639px) {
+  .z-trace-row time { display: none; }
+  .hero--centred::before { inset: -4% -30% auto; height: 62%; background-size: 520px; opacity: .2; }
+  .hero--centred h1 { font-size: 46px; }
+  .hero--centred .hero__window { min-height: 230px; }
+  .z-hero-grid { grid-template-columns: minmax(0, 1fr); height: 236px; }
+  .z-chat { display: none; }
+  .z-mini { padding: 11px 12px; }
+  .z-mini-canvas { height: 132px; } .z-mini-metrics { display: none; }
+  .z-app { height: 470px; grid-template-rows: 96px minmax(0, 1fr); }
+  .z-rail { display: none; }
+  .z-work-body { height: 422px; }
+  .z-canvas-wrap { padding: 10px; }
+  .z-canvas { height: 250px; }
+  .z-thumbs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .z-thumb:last-child { display: none; }
+  #capabilities .panel { --p-h: 250px; }
+  #capabilities .card:nth-child(4), #capabilities .card:nth-child(5), #capabilities .z-pipe-band { display: none; }
+  #capabilities .panel { --p-h: 176px; }
+  .z-pipe { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .z-pipe-step { border-right: 0; border-bottom: 1px solid rgb(245 241 232 / .1); padding-right: 10px; }
+  .z-pipe-step:last-child { border-bottom: 0; }
+  .optics-canvas { height: 220px; } .optics-foot { display: none; } .optics-copy p { margin-bottom: 10px; } .optics-facts span { padding: 7px 0; }
+  .optics-board-bar .mono { display: none; }
+  .download-grid { grid-template-columns: minmax(0, 1fr); } .runtime-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } .runtime-head { grid-column: 1 / -1; }
+  .z-videoapp { min-height: 430px; }
+  .demo-film video, .demo-film--concept video { height: 190px; }
+  .runtime-strip { display: none; }
+  #faq .faq__item { padding: 8px 0; }
+  #faq .faq__item h3 { font-size: 15px; }
+  #faq .faq__item p { font-size: 14px; line-height: 1.45; }
+  .download-card { padding: 20px; }
+  #download .section-head p { display: none; }
+  .z-videoapp-body { grid-template-columns: 1fr; }
+  .z-clip-list { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .z-timeline i { transition: none; }
+}
+.section-orb { position: absolute; right: -12%; top: 8%; width: min(56vw, 720px); opacity: .12; pointer-events: none; -webkit-mask-image: radial-gradient(circle, #000 30%, transparent 70%); mask-image: radial-gradient(circle, #000 30%, transparent 70%); }
+.section-orb--download { right: -18%; top: -10%; width: min(46vw, 560px); opacity: .1; }
+#capabilities, #download { position: relative; overflow: hidden; }
+footer .close__word { font-size: clamp(56px, 9vw, 128px); margin-top: var(--s-6); overflow: visible; }
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/line-carries-colour/moment.js">
+</head>
+<body>
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">跳到正文</a>
+    <a class="nav__logo" href="#top">Zero</a>
+    <nav class="nav__links" aria-label="主导航">
+      <div class="nav__item"><a class="nav__link" href="#product">产品</a></div>
+      <div class="nav__item"><a class="nav__link" href="#liquid">液态 UI</a></div>
+      <div class="nav__item"><a class="nav__link" href="#optics">光学</a></div>
+      <div class="nav__item"><a class="nav__link" href="#demos">演示</a></div>
+      <div class="nav__item"><a class="nav__link" href="#download">下载</a></div>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" href="#download">下载 Zero</a></div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="菜单"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__c">
+        <p class="pill">Zero 0.1.0 <span class="muted">Windows 10/11 · 1000 支主镜头</span></p>
+        <h1 id="hero-h">Zero，会动手的桌面智能体</h1>
+        <p class="hero__lead">把任务交给桌面上的那枚光球。它查资料、改文件、写代码、设计镜头，再把过程组织成能继续操作的界面。安装包自带 Python、Optiland 与 PowerShell 7。</p>
+        <div class="btn-row"><a class="btn btn--primary" href="https://github.com/Alice-P197/Zero/releases/latest/download/Zero-Setup.exe">下载 Zero</a><a class="btn btn--secondary" href="https://github.com/Alice-P197/Zero/releases/latest/download/Zero-Portable.exe">下载便携版</a></div>
+      </div>
+      <div class="hero__window" data-fx="gradient-mesh" data-fx-seed="19" data-fx-params='{"speed":0.035,"lines":0,"warp":0.55,"relief":0.38,"softness":0.72,"calmX":0.5,"calmY":0.5}' data-fx-palette='{"bg":"#0b0a08","surface":"#14110c","ink":"#f5f1e8","muted":"#87847d","accent":"#e8b96a"}' role="img" aria-label="Zero 正在打开 Cooke 三片式镜头，并生成带 MTF 图的可操作面板">
+        <div class="ly-piece z-window" aria-hidden="true">
+          <div class="z-bar"><span class="z-dots"><i></i><i></i><i></i></span><b>Zero</b><span class="mono">/ desktop</span><span class="sp"></span><span class="mono">本地会话 · 已隔离</span></div>
+          <div class="z-hero-grid" aria-hidden="true">
+            <div class="z-chat">
+              <div class="z-msg me">打开 Cooke 三片式，给我 MTF 和点列图，做成能缩放的面板。</div>
+              <div class="z-tool"><span><b>optics.library.open</b> Cooke Triplet <em>128 ms</em></span><span><b>optics.analysis</b> MTF · Spot <em>1.4 s</em></span><span><b>ui.patch</b> add figure × 2 <em>36 ms</em></span></div>
+              <div class="z-msg z-answer">已打开。EFL 50.0 mm，F/5.0。面板里可以滚轮缩放、拖动、读取每个点。</div>
+            </div>
+            <div class="z-mini">
+              <div class="z-mini-head"><b>Cooke Triplet</b><span>像质</span><span class="z-live">LIVE</span></div>
+              <canvas class="z-mini-canvas" data-optics-mini aria-label="Cooke 三片式镜头布局"></canvas>
+              <div class="z-mini-metrics"><span>EFL<b>50.0 mm</b></span><span>F/#<b>5.0</b></span><span>RMS<b>3.16 µm</b></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="product" aria-labelledby="product-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="product-h">一句话，长出一个工作台</h2><p class="t-lead">它把会话、文件、图表和控件放进同一块液态 UI。第二轮修改只打补丁，不把界面推倒重来。</p></div>
+      <div class="z-window z-app" data-visual role="img" aria-label="Zero 的会话列表与液态 UI 素材浏览工作台">
+        <div class="z-rail" aria-hidden="true">
+          <div class="z-rail-top"><b>会话</b><span class="sp"></span><span>4</span></div>
+          <div class="z-session on"><i>01</i><b>素材浏览与剪辑</b><time>12:48</time><span>正在编辑 3 段演示素材</span></div>
+          <div class="z-session"><i>02</i><b>Cooke 三片式像质</b><time>11:26</time><span>MTF、点列图、公差</span></div>
+          <div class="z-session"><i>03</i><b>双缝干涉实验</b><time>10:03</time><span>463 nm · 0.20 mm</span></div>
+          <div class="z-session"><i>04</i><b>桌面整理</b><time>昨天</time><span>归档 16 个文件</span></div>
+        </div>
+        <div class="z-work" aria-hidden="true">
+          <div class="z-work-bar"><b>素材浏览与剪辑</b><span class="mono">liquid://video-browser</span><span class="sp"></span><span class="z-chip accent">单页快应用</span><span class="z-chip">3 个镜头</span></div>
+          <div class="z-work-body">
+            <div class="z-canvas-wrap">
+              <div class="z-videoapp" data-video-app>
+                <div class="z-videoapp-bar"><b>本地素材</b><span>3 个片段</span><span class="sp"></span><span>预览</span></div>
+                <div class="z-videoapp-body">
+                  <div class="z-clip-list">
+                    <button class="z-clip" type="button" data-tone="linear-gradient(135deg,#3b2a12,#0c2a26)" aria-pressed="true"><i style="--tone:linear-gradient(135deg,#3b2a12,#0c2a26)"></i><span><b>amber-orbit.mov</b><span>00:12</span></span></button>
+                    <button class="z-clip" type="button" data-tone="linear-gradient(135deg,#12343b,#2a1b0d)" aria-pressed="false"><i style="--tone:linear-gradient(135deg,#12343b,#2a1b0d)"></i><span><b>prism-pass.mov</b><span>00:08</span></span></button>
+                    <button class="z-clip" type="button" data-tone="linear-gradient(135deg,#243318,#3a2210)" aria-pressed="false"><i style="--tone:linear-gradient(135deg,#243318,#3a2210)"></i><span><b>lattice-build.mov</b><span>00:15</span></span></button>
+                  </div>
+                  <div class="z-preview">
+                    <div class="z-screen" data-screen style="--tone:linear-gradient(135deg,#3b2a12,#0c2a26)"><span class="z-screen-badge">LIVE</span><span class="z-screen-label" data-screen-label>amber-orbit.mov</span></div>
+                    <div class="z-transport"><button class="z-play" type="button" aria-label="播放" data-play>▶</button><span class="z-timeline"><i data-timeline></i></span><span data-time>00:12 / 00:12</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="z-inspector">
+              <h4>工具链</h4>
+              <div class="z-tool-stack"><span><b>files.list</b><em>done</em></span><span><b>video.inspect</b><em>done</em></span><span><b>ui.app</b><em>ready</em></span></div>
+              <h4>会话状态</h4>
+              <div class="z-kv"><span>工作目录 <b>session-01</b></span><span>产物 <b>3 个片段</b></span><span>上下文 <b>12.4k</b></span><span>权限 <b>已确认</b></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="capabilities" style="--h: 2; --hm: 2" aria-labelledby="capabilities-h">
+    <img class="section-orb" src="assets/orb.jpg" alt="" aria-hidden="true">
+    <div class="wrap">
+      <div class="section-head"><h2 id="capabilities-h">一条任务链，做到交付 <span class="muted">搜索、打开、执行、归档都在同一条链上。</span></h2></div>
+      <div class="grid">
+        <article class="card card--row span-8"><h3>跑完长工具链，不用你盯着</h3><p>浏览器、终端、文件与代码工具可以连续调用。中途可停、可批准、可继续。</p>
+          <div class="panel" data-visual><div class="z-frag"><div class="z-frag-head"><b>tool trace</b><span class="sp"></span><span>session-01</span></div><div class="z-trace">
+            <div class="z-trace-row"><i>✓</i><b>web.search</b><span>检索 6 个来源</span><time>1.2s</time></div>
+            <div class="z-trace-row"><i>✓</i><b>web.fetch</b><span>读取正文与发布日期</span><time>840ms</time></div>
+            <div class="z-trace-row"><i>✓</i><b>files.list</b><span>定位 12 个候选文件</span><time>12ms</time></div>
+            <div class="z-trace-row"><i>✓</i><b>shell.powershell</b><span>整理到任务目录</span><time>655ms</time></div>
+            <div class="z-trace-row"><i>✓</i><b>files.write</b><span>生成 3 张图表与报告</span><time>220ms</time></div>
+            <div class="z-trace-row"><i>✓</i><b>ui.state</b><span>登记可操作面板</span><time>18ms</time></div>
+            <div class="z-trace-row"><i>✓</i><b>deliver</b><span>报告、数据、图一起交付</span><time>done</time></div>
+          </div></div></div>
+        </article>
+        <article class="card card--row span-4"><h3>直接操作桌面应用</h3><p>聚焦窗口、点击控件、输入文字，按屏幕坐标完成操作。</p>
+          <div class="panel" data-visual><div class="z-frag"><div class="z-frag-head"><b>computer.use</b><span class="sp"></span><span>窗口已聚焦</span></div><div class="z-desktop"><div class="z-desktop-window"><div class="bar"></div><div class="row"></div><div class="row"></div><div class="row"></div></div><div class="z-cursor"></div><div class="z-click-ring"></div></div></div></div>
+        </article>
+        <article class="card card--row span-4"><h3>记住会话与产物</h3><p>每个会话独立目录，文件、图片和报告按任务归档。</p>
+          <div class="panel" data-visual><div class="z-frag"><div class="z-frag-head"><b>session / artifacts</b><span class="sp"></span><span>隔离</span></div><div class="z-files">
+            <div class="z-file"><i>PNG</i><b>layout-cooke.png</b><span>214 KB</span></div>
+            <div class="z-file"><i>CSV</i><b>mtf-series.csv</b><span>18 KB</span></div>
+            <div class="z-file"><i>MD</i><b>report.md</b><span>12 KB</span></div>
+            <div class="z-file"><i>ZMX</i><b>cooke_export.zmx</b><span>2 KB</span></div>
+            <div class="z-file"><i>PNG</i><b>spot-diagram.png</b><span>96 KB</span></div>
+          </div></div></div>
+        </article>
+        <article class="card card--row span-4"><h3>把资料变成可检索的知识</h3><p>导入文档与 PDF，按标题切块，语义检索后带来源回答。</p>
+          <div class="panel" data-visual><div class="z-frag"><div class="z-frag-head"><b>knowledge.search</b><span class="sp"></span><span>RAG</span></div><div class="z-search"><div class="z-searchbox">衍射 效率 设计</div><div class="z-hit"><b>DOE 设计流程</b><span>相位掩膜与传播算法，<em>来源：knowledge/doe</em></span></div><div class="z-hit"><b>双缝干涉</b><span>缝距、屏距与条纹间距的关系，<em>来源：optics-lab</em></span></div></div></div></div>
+        </article>
+        <article class="card card--row span-4"><h3>用技能和 MCP 扩展</h3><p>装技能、接 MCP 服务，让工具链按你的工作方式增长。</p>
+          <div class="panel" data-visual><div class="z-frag"><div class="z-frag-head"><b>skills / mcp</b><span class="sp"></span><span>6 已启用</span></div><div class="z-skills">
+            <div class="z-skill"><span class="dot"></span><b>optics.analysis</b><span>ON</span></div>
+            <div class="z-skill"><span class="dot"></span><b>liquid-ui-kit</b><span>ON</span></div>
+            <div class="z-skill"><span class="dot"></span><b>browser-use</b><span>ON</span></div>
+            <div class="z-skill"><span class="dot"></span><b>zemax.workflow</b><span>ON</span></div>
+            <div class="z-skill"><span class="dot"></span><b>custom-skill</b><span>+ 安装</span></div>
+          </div></div></div>
+        </article>
+        </div>
+      <div class="z-pipe-band" data-visual role="img" aria-label="一条会话中的任务链：输入、规划、执行、校验、交付">
+        <div class="z-pipe">
+          <div class="z-pipe-step"><i>01</i><b>输入</b><span>一句话、文件或截图</span></div>
+          <div class="z-pipe-step"><i>02</i><b>规划</b><span>拆成可执行步骤</span></div>
+          <div class="z-pipe-step"><i>03</i><b>执行</b><span>浏览器、终端、代码、光学</span></div>
+          <div class="z-pipe-step"><i>04</i><b>校验</b><span>读回结果，继续修正</span></div>
+          <div class="z-pipe-step"><i>05</i><b>交付</b><span>界面、报告、ZMX、PNG</span></div>
+        </div>
+        <div class="z-pipe-meta"><span>session-01</span><span>tools 14</span><span>artifacts 6</span><span>context 28.4k</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="optics" data-moment="line-carries-colour" data-moment-opts='{"from": "base"}' aria-labelledby="optics-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="optics-h">光学设计，留在对话里</h2></div>
+      <div class="grid optics-grid">
+        <div class="span-5 optics-copy"><p>Optiland 负责计算，Zero 负责操作。打开镜头、追迹、优化、公差与镀膜，分析结果直接进面板，不再来回导文件。</p>
+          <div class="optics-facts"><span>主镜头 <b>1000 支</b></span><span>原生分析 <b>51 项</b></span><span>二维 / 三维 <b>VTK</b></span><span>镜头目录 <b>可扩展</b></span></div>
+        </div>
+        <div class="span-6 start-7"><div class="optics-board">
+          <div class="optics-board-bar"><b>Cooke Triplet</b><span class="mono">Optiland 0.6.1 · nsurf 8</span><span class="sp"></span><span class="z-chip accent">实时数据</span></div>
+          <div class="optics-tabs" role="tablist" aria-label="光学图表">
+            <button class="optics-tab" type="button" role="tab" aria-selected="true" data-optics-tab="layout">二维布局</button>
+            <button class="optics-tab" type="button" role="tab" aria-selected="false" data-optics-tab="mtf">MTF</button>
+            <button class="optics-tab" type="button" role="tab" aria-selected="false" data-optics-tab="spot">点列图</button>
+          </div>
+          <div class="optics-stage"><canvas class="optics-canvas" data-optics-canvas aria-label="Cooke 三片式光学布局，可悬停读取镜片数据"></canvas><div class="optics-tip" data-optics-tip></div></div>
+          <div class="optics-readout"><span>EFL <b>50.0 mm</b></span><span>F/# <b>5.0</b></span><span>EPD <b>10.0 mm</b></span><span data-optics-pos>Z — · Y —</span></div>
+          <div class="optics-foot"><span><b>悬停</b> 读取镜片与光线</span><span><b>数据</b> Optiland 原生计算</span><span><b>库</b> Documents\Zero Lens Library</span></div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="liquid" aria-labelledby="liquid-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5">
+          <div class="section-head"><h2 id="liquid-h">界面跟着任务变形</h2><p class="t-lead">液态 UI 不是模板。它支持任意 HTML、CSS 与 JavaScript 控件；同一块界面可以多轮修改，状态保留。</p><a class="link" href="#demos">看两段演示</a></div>
+        </div>
+        <div class="span-6 start-7"><div class="z-videoapp" data-video-app-two data-visual role="img" aria-label="液态 UI 构建的视频浏览与剪辑单页应用">
+          <div class="z-videoapp-bar"><b>video-studio</b><span>liquid app</span><span class="sp"></span><span>自定义布局</span></div>
+          <div class="z-videoapp-body">
+            <div class="z-clip-list">
+              <button class="z-clip" type="button" aria-pressed="true"><i style="--tone:linear-gradient(135deg,#3b2a12,#0c2a26)"></i><span><b>amber-orbit.mov</b><span>00:12</span></span></button>
+              <button class="z-clip" type="button" aria-pressed="false"><i style="--tone:linear-gradient(135deg,#12343b,#2a1b0d)"></i><span><b>prism-pass.mov</b><span>00:08</span></span></button>
+              <button class="z-clip" type="button" aria-pressed="false"><i style="--tone:linear-gradient(135deg,#243318,#3a2210)"></i><span><b>lattice-build.mov</b><span>00:15</span></span></button>
+            </div>
+            <div class="z-preview"><div class="z-screen" style="--tone:linear-gradient(135deg,#3b2a12,#0c2a26)"><span class="z-screen-badge">PREVIEW</span><span class="z-screen-label">amber-orbit.mov</span></div><div class="z-transport"><button class="z-play" type="button" aria-label="播放">▶</button><span class="z-timeline"><i style="--w:42%"></i></span><span>00:05 / 00:12</span></div></div>
+          </div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section g2 g2m" id="demos" style="--hm: 2" aria-labelledby="demos-h">
+    <div class="wrap">
+      <div class="demo-group">
+        <div class="section-head"><h2 id="demos-h">两段演示，都是实机操作</h2><p class="t-lead">第一段是 Zero 产品演示；第二段是 Zero 与 BlueSpirit 的概念演示。点击播放，不自动开始。</p></div>
+        <div class="demo-film"><p class="demo-title">Zero 产品演示 · 03:16</p><p class="demo-topics">语音唤醒 · 工具链 · 液态 UI · 光学实验</p><video controls preload="none" playsinline poster="assets/video/zero-demo-poster.jpg" src="https://github.com/Alice-P197/Zero/releases/latest/download/Zero-Demo.mp4" aria-label="Zero 产品演示视频"></video></div>
+      </div>
+      <div class="demo-group">
+        <div class="demo-film demo-film--concept"><p class="demo-title">BlueSpirit × Zero 概念演示 · 05:00</p><p class="demo-topics">镜头设计 · 分析窗口 · DOE · 桌面操作</p><video controls preload="none" playsinline poster="assets/video/zero-concept-poster.jpg" src="https://github.com/Alice-P197/Zero/releases/latest/download/Zero-Concept-Demo.mp4" aria-label="BlueSpirit 与 Zero 概念演示视频"></video></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" style="--hm: 1" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5"><div class="section-head"><h2 id="faq-h">使用前的问题</h2><p class="t-small muted">发布包面向 Windows；模型 Key 由你自己提供。</p></div></div>
+        <div class="span-6 start-7"><div class="faq">
+          <div class="faq__item"><h3>Zero 支持哪些 Windows 版本？</h3><p>Windows 10 与 Windows 11，64 位。安装版和便携版都自带运行环境。</p></div>
+          <div class="faq__item"><h3>需要自己准备模型 API Key 吗？</h3><p>需要。设置里可填 DeepSeek、OpenAI、Anthropic、Gemini 或 Ollama；Key 用 Windows DPAPI 加密后保存在本机，发布包不包含任何 Key。</p></div>
+          <div class="faq__item"><h3>安装后还要装 Python 或 Optiland 吗？</h3><p>不用。包内已有 Python 3.12、NumPy、SciPy、Matplotlib、Optiland 0.6.1、VTK 与 PowerShell 7。MATLAB 不捆绑，检测到本机安装时可调用。</p></div>
+          <div class="faq__item"><h3>镜头库有多大？</h3><p>随包 1000 支主镜头，覆盖 Optiland 样例与部分 OCAD/LensVIEW 处方；其余镜头资源不随包发布。你可以把自己的镜头放进 <span class="mono">Documents\Zero Lens Library</span>。</p></div>
+          <div class="faq__item"><h3>这个仓库包含 Zero 源码吗？</h3><p>不包含。仓库只放官网、说明和发布文件；安装包是构建产物。</p></div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="download" style="--hm: 1" aria-labelledby="download-h">
+    <img class="section-orb section-orb--download" src="assets/orb.jpg" alt="" aria-hidden="true">
+    <div class="wrap">
+      <div class="section-head"><h2 id="download-h">下载 Zero</h2><p class="t-lead">Windows 10/11 x64。两个包都自带运行环境；区别是安装方式。</p></div>
+      <div class="download-grid">
+        <article class="download-card"><h3>Zero 安装版</h3><span class="download-file">Zero-Setup.exe</span><p>安装到本机，创建开始菜单和桌面快捷方式；可从 Windows 设置中卸载。</p><a class="btn btn--primary" href="https://github.com/Alice-P197/Zero/releases/latest/download/Zero-Setup.exe">下载 Zero</a></article>
+        <article class="download-card"><h3>Zero 便携版</h3><span class="download-file">Zero-Portable.exe</span><p>单个 exe，双击运行，不写安装目录；适合移动硬盘或临时机器。</p><a class="btn btn--secondary" href="https://github.com/Alice-P197/Zero/releases/latest/download/Zero-Portable.exe">下载便携版</a></article>
+      </div>
+      <div class="download-notes"><span>内置 <b>Python 3.12 · Optiland 0.6.1 · VTK 9.6 · PowerShell 7.7</b></span><span>首次启动需配置模型 API Key</span><a class="link" href="https://github.com/Alice-P197/Zero/releases/latest/download/SHA256SUMS.txt">查看 SHA256 校验</a></div>
+      <div class="runtime-strip" data-visual role="img" aria-label="Zero 内置运行时：Python、Optiland、VTK、PowerShell 与 Electron Node">
+        <div class="runtime-head"><b>runtime.lock</b><span>随安装包分发</span></div>
+        <div class="runtime-row"><span>python</span><b>3.12.16</b><span>embeddable</span></div>
+        <div class="runtime-row"><span>optiland</span><b>0.6.1</b><span>numpy · scipy · matplotlib</span></div>
+        <div class="runtime-row"><span>vtk</span><b>9.6.0</b><span>三维布局</span></div>
+        <div class="runtime-row"><span>pwsh</span><b>7.7.1</b><span>+ Windows PowerShell 回退</span></div>
+        <div class="runtime-row"><span>node</span><b>Electron</b><span>内置，无需另装</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" style="--hm: 1" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split"><div><h2 id="close-h">下载 Zero</h2><p class="t-lead">Windows 10/11 x64 · 自带运行环境</p></div><a class="btn btn--primary" href="#download">下载 Zero</a></div>
+      <p class="close__word" aria-hidden="true">Zero</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4"><p class="footer__lede">桌面上的 AI 操作层，带液态 UI 与光学工作台。</p><p class="t-small muted">本页是 Zero 的官方发布页。</p></div>
+        <div class="span-2 footer__col"><h3>产品</h3><ul><li><a href="#product">工作台</a></li><li><a href="#liquid">液态 UI</a></li><li><a href="#optics">光学</a></li><li><a href="#demos">演示</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>资源</h3><ul><li><a href="https://github.com/Alice-P197/Zero" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://github.com/Alice-P197/Zero/releases/latest" target="_blank" rel="noopener">Release</a></li><li><a href="https://github.com/Alice-P197/Zero#readme" target="_blank" rel="noopener">README</a></li><li><a href="https://github.com/Alice-P197/Zero/releases/latest/download/SHA256SUMS.txt">SHA256</a></li></ul></div>
+        <div class="span-4 footer__col"><h3>相关</h3><ul><li><a href="https://alice-p197.github.io/BlueSpirit/" target="_blank" rel="noopener">蓝灵官网</a></li><li><a href="https://github.com/Alice-P197/BlueSpirit" target="_blank" rel="noopener">BlueSpirit</a></li></ul></div>
+      </div>
+      <div class="footer__legal"><span>&copy; 2026 Zero</span><span><a href="https://alice-p197.github.io/BlueSpirit/" target="_blank" rel="noopener">蓝灵 BlueSpirit 官网</a></span><span>本站不加载访问统计</span></div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="site.js"></script>
+</body>
+</html>
