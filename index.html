@@ -242,6 +242,9 @@ body { background: var(--p-bg); }
 .demo-topics { margin: 8px 0 16px; font: 400 12px/1.5 var(--font-mono); color: var(--p-muted); }
 .demo-film video { display: block; width: 100%; height: 500px; object-fit: cover; background: #080705; border: 1px solid rgb(245 241 232 / .14); border-radius: 14px; }
 .demo-film--concept video { height: 540px; }
+.demo-film.demo-film--fit video { height: auto; aspect-ratio: 16 / 9; object-fit: contain; }
+.lens-note { margin: 14px 0 0; color: var(--p-muted); font-size: 15px; line-height: 1.6; }
+.optics-demo-link { margin: 18px 0 0; }
 
 /* ---- download ---- */
 .download-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 32px; }
@@ -484,6 +487,7 @@ footer .close__word { font-size: clamp(56px, 9vw, 128px); margin-top: var(--s-6)
       <div class="grid optics-grid">
         <div class="span-5 optics-copy"><p>从镜头到结构光：追迹、优化、公差与镀膜；偏振与矢量光场实时可视化，结果直接进面板。</p>
           <div class="optics-facts"><span>主镜头 <b>1000 支</b></span><span>原生分析 <b>51 项</b></span><span>二维 / 三维 <b>VTK</b></span><span>镜头目录 <b>可扩展</b></span></div>
+          <p class="optics-demo-link"><a class="link" href="#lens-demo">看 10 分钟镜头设计演示</a></p>
         </div>
         <div class="span-6 start-7"><div class="optics-board">
           <div class="optics-board-bar"><b>Cooke Triplet</b><span class="mono">Optiland 0.6.1 · nsurf 8</span><span class="sp"></span><span class="z-chip accent">实时数据</span></div>
@@ -496,6 +500,21 @@ footer .close__word { font-size: clamp(56px, 9vw, 128px); margin-top: var(--s-6)
           <div class="optics-readout"><span>EFL <b>50.0 mm</b></span><span>F/# <b>5.0</b></span><span>EPD <b>10.0 mm</b></span><span data-optics-pos>Z — · Y —</span></div>
           <div class="optics-foot"><span><b>悬停</b> 读取镜片与光线</span><span><b>数据</b> Optiland 原生计算</span><span><b>库</b> Documents\Zero Lens Library</span></div>
         </div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="lens-demo" aria-labelledby="lens-demo-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-4">
+          <div class="section-head"><h2 id="lens-demo-h">光学设计演示</h2><p class="t-lead">双高斯 50mm：从镜头库到处方表、二维布局与 3D 视图，完整 10 分钟设计过程。</p></div>
+          <p class="demo-title">双高斯 50mm · 10:10</p>
+          <p class="demo-topics">镜头库 · 处方表 · EFL / F 数 · 二维 / 三维布局</p>
+          <p class="lens-note">从空白处方开始：检索镜头库、生成双高斯结构、看二维光线追迹，再切到 3D 视图检查镜片与光路。右上角是 Zero 的对话与任务卡片。</p>
+          <p style="margin:18px 0 0"><a class="link" href="assets/video/Zero-Lens-Design.mp4" download>下载镜头设计演示视频</a></p>
+        </div>
+        <div class="span-8"><div class="demo-film demo-film--fit"><video controls preload="none" playsinline poster="assets/video/zero-lens-poster.jpg" src="assets/video/Zero-Lens-Design.mp4" aria-label="Zero 双高斯 50mm 光学设计演示"></video></div></div>
       </div>
     </div>
   </section>
