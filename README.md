@@ -69,14 +69,14 @@ API Key 使用 Windows DPAPI 加密后保存在本机，不会写进安装包或
 Zero 内置独立的光学引擎，不依赖 BlueSpirit 运行：
 
 - Optiland 0.6.1 作为计算核心，读取 Optiland 文档、ZMX 与 Zero 镜头 JSON。
-- **1000 支主镜头**：Optiland 原生样例与 OCAD / LensVIEW 处方，覆盖成像、广角、反射、目视、变焦、红外等类别。
+- **1000+ 镜头库**：覆盖成像、广角、反射、目视、变焦、红外等类别。
 - **51 项原生分析**：布局、点列图、MTF、PSF、Seidel、Zernike、场曲、畸变、包围能量、公差等；数据来自 Optiland 计算，不是占位图。
 - 原生二维布局、点列图、MTF 等图表可交互：滚轮缩放、拖动、悬停读取、弹出大窗口。
 - 三维布局使用 Optiland 的 VTK 渲染路径，支持旋转、平移、缩放与标准视角。
 - 支持镜头设计、优化、公差、镀膜（ThinFilmStack）与 DOE 标量传播。
 - 支持 ZMX 导入与导出，可与 Zemax 工作流交换处方。
 
-镜头库随包提供 1000 条主库，并支持扩展。把符合 Zero 文档格式的镜头 JSON 放进：
+镜头库随包提供 1000+ 主库，并支持扩展。把符合 Zero 文档格式的镜头 JSON 放进：
 
 ```text
 Documents\Zero Lens Library
@@ -109,7 +109,7 @@ Documents\Zero Lens Library
 Zero 与 BlueSpirit 是两个独立产品：
 
 - BlueSpirit 是光学设计工作台，官网为 [https://alice-p197.github.io/BlueSpirit/](https://alice-p197.github.io/BlueSpirit/)。
-- Zero 是桌面 Agent 与液态 UI 运行时，内置自己的光学引擎与 1000 条主镜头库。
+- Zero 是桌面 Agent 与液态 UI 运行时，内置光学引擎与 1000+ 镜头库。
 - 两者可以互相导入 ZMX / 镜头处方；Zero 不依赖 BlueSpirit 的安装目录或 Python 环境运行。
 
 ## 常见问题
@@ -123,8 +123,8 @@ Zero 与 BlueSpirit 是两个独立产品：
 **为什么第一次回答提示没有 API Key？**  
 发布包不包含任何 Key。右键光球打开设置，在「模型与密钥」里填写你自己的 Key。
 
-**镜头库为什么只有 1000 条？**  
-随包 1000 条主库覆盖主要类别；用户目录可继续扩展。
+**镜头库有多大？**  
+随包 1000+ 镜头库，覆盖主要类别；可继续扩展自定义镜头与光学模组。
 
 **支持 macOS / Linux 吗？**  
 当前发布包只面向 Windows 10/11 x64。

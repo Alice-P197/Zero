@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Zero：Windows 桌面 AI 智能体</title>
-<meta name="description" content="Zero 是 Windows 桌面 AI 智能体：接收语音或文字，调用工具链，生成可操作的液态 UI，并通过 Optiland 完成镜头设计与分析。安装包自带运行环境。">
+<meta name="description" content="Zero 是 Windows 桌面 AI 智能体：接收语音或文字，调用工具链，生成可操作的液态 UI；内置光学工作台，支持镜头设计与分析，安装包自带运行环境。">
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Zero：Windows 桌面 AI 智能体">
-<meta property="og:description" content="桌面 AI 智能体，内置液态 UI 与光学工作台。自带 Python、Optiland 与 PowerShell 7。">
+<meta property="og:description" content="桌面 AI 智能体，内置液态 UI 与光学工作台；自带完整运行环境。">
 <meta property="og:image" content="https://alice-p197.github.io/Zero/assets/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://alice-p197.github.io/Zero/">
@@ -357,9 +357,9 @@ footer .close__word { font-size: clamp(56px, 9vw, 128px); margin-top: var(--s-6)
   <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text">
       <div class="hero__c">
-        <p class="pill">Zero 0.1.0 <span class="muted">Windows 10/11 · 1000 支主镜头</span></p>
+        <p class="pill">Zero 0.1.0 <span class="muted">Windows 10/11 · 1000+ 镜头库</span></p>
         <h1 id="hero-h">Zero：Windows 桌面 AI 智能体</h1>
-        <p class="hero__lead">Zero 接收语音或文字，调用浏览器、终端、文件与光学工具，把结果组织成可继续操作的液态 UI。安装包自带 Python、Optiland 与 PowerShell 7。</p>
+        <p class="hero__lead">Zero 接收语音或文字，调用浏览器、终端、文件与光学工具，把结果组织成可继续操作的液态 UI；安装包自带完整运行环境。</p>
         <div class="btn-row"><a class="btn btn--primary" href="https://github.com/Alice-P197/Zero/releases/latest/download/Zero-Setup.exe">下载 Zero</a><a class="btn btn--secondary" href="https://github.com/Alice-P197/Zero/releases/latest/download/Zero-Portable.exe">下载便携版</a></div>
       </div>
       <div class="hero__window" data-fx="gradient-mesh" data-fx-seed="19" data-fx-params='{"speed":0.035,"lines":0,"warp":0.55,"relief":0.38,"softness":0.72,"calmX":0.5,"calmY":0.5}' data-fx-palette='{"bg":"#0b0a08","surface":"#14110c","ink":"#f5f1e8","muted":"#87847d","accent":"#e8b96a"}' role="img" aria-label="Zero 正在打开 Cooke 三片式镜头，并生成带 MTF 图的可操作面板">
@@ -485,12 +485,12 @@ footer .close__word { font-size: clamp(56px, 9vw, 128px); margin-top: var(--s-6)
     <div class="wrap">
       <div class="section-head"><h2 id="optics-h">光学设计工作台</h2></div>
       <div class="grid optics-grid">
-        <div class="span-5 optics-copy"><p>从镜头到结构光：追迹、优化、公差与镀膜；偏振与矢量光场实时可视化，结果直接进面板。</p>
-          <div class="optics-facts"><span>主镜头 <b>1000 支</b></span><span>原生分析 <b>51 项</b></span><span>二维 / 三维 <b>VTK</b></span><span>镜头目录 <b>可扩展</b></span></div>
-          <p class="optics-demo-link"><a class="link" href="#lens-demo">看 10 分钟镜头设计演示</a></p>
+        <div class="span-5 optics-copy"><p>从镜头到结构光：追迹、优化、公差与镀膜；偏振与矢量光场实时可视化。</p>
+          <div class="optics-facts"><span>镜头库 <b>1000+</b></span><span>分析 <b>51 项</b></span><span>二维 / 三维 <b>实时</b></span><span>光学模组 <b>可拓展</b></span></div>
+          <p class="optics-demo-link"><a class="link" href="#lens-demo">看镜头设计演示</a></p>
         </div>
         <div class="span-6 start-7"><div class="optics-board">
-          <div class="optics-board-bar"><b>Cooke Triplet</b><span class="mono">Optiland 0.6.1 · nsurf 8</span><span class="sp"></span><span class="z-chip accent">实时数据</span></div>
+          <div class="optics-board-bar"><b>Cooke Triplet</b><span class="mono">1000+ 镜头库 · 实时追迹</span><span class="sp"></span><span class="z-chip accent">实时数据</span></div>
           <div class="optics-tabs" role="tablist" aria-label="光学图表">
             <button class="optics-tab" type="button" role="tab" aria-selected="true" data-optics-tab="layout">二维布局</button>
             <button class="optics-tab" type="button" role="tab" aria-selected="false" data-optics-tab="mtf">MTF</button>
@@ -498,7 +498,7 @@ footer .close__word { font-size: clamp(56px, 9vw, 128px); margin-top: var(--s-6)
           </div>
           <div class="optics-stage"><canvas class="optics-canvas" data-optics-canvas aria-label="Cooke 三片式光学布局，可悬停读取镜片数据"></canvas><div class="optics-tip" data-optics-tip></div></div>
           <div class="optics-readout"><span>EFL <b>50.0 mm</b></span><span>F/# <b>5.0</b></span><span>EPD <b>10.0 mm</b></span><span data-optics-pos>Z — · Y —</span></div>
-          <div class="optics-foot"><span><b>悬停</b> 读取镜片与光线</span><span><b>数据</b> Optiland 原生计算</span><span><b>库</b> Documents\Zero Lens Library</span></div>
+          <div class="optics-foot"><span><b>悬停</b> 读取镜片与光线</span><span><b>数据</b> 实时计算</span><span><b>库</b> 1000+ · 可拓展</span></div>
         </div></div>
       </div>
     </div>
@@ -506,12 +506,12 @@ footer .close__word { font-size: clamp(56px, 9vw, 128px); margin-top: var(--s-6)
 
   <section class="section" id="lens-demo" aria-labelledby="lens-demo-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="lens-demo-h">光学设计演示</h2><p class="t-lead">双高斯 50mm：镜头库、处方表、二维与 3D 布局的完整 10 分钟设计过程。</p></div>
+      <div class="section-head"><h2 id="lens-demo-h">光学设计演示</h2><p class="t-lead">双高斯 50mm：1000+ 镜头库、处方表、二维与 3D 布局。</p></div>
       <div class="grid">
         <div class="span-4">
-          <p class="demo-title">双高斯 50mm · 10:10</p>
-          <p class="demo-topics">镜头库 · 处方表 · EFL / F 数 · 二维 / 三维布局</p>
-          <p class="lens-note">从空白处方开始：检索镜头库、生成双高斯结构、看二维光线追迹，再切到 3D 视图检查镜片与光路。右上角是 Zero 的对话与任务卡片。</p>
+          <p class="demo-title">双高斯 50mm · 11:46</p>
+          <p class="demo-topics">1000+ 镜头库 · 可拓展光学模组 · 二维 / 三维布局</p>
+          <p class="lens-note">检索、处方、二维追迹与 3D 检查在同一会话完成。</p>
           <p style="margin:18px 0 0"><a class="link" href="assets/video/Zero-Lens-Design.mp4" download>下载镜头设计演示视频</a></p>
         </div>
         <div class="span-8"><div class="demo-film demo-film--fit"><video controls preload="none" playsinline poster="assets/video/zero-lens-poster.jpg" src="assets/video/Zero-Lens-Design.mp4" aria-label="Zero 双高斯 50mm 光学设计演示"></video></div></div>
@@ -549,7 +549,7 @@ footer .close__word { font-size: clamp(56px, 9vw, 128px); margin-top: var(--s-6)
   <section class="section g2 g2m" id="demos" style="--hm: 2" aria-labelledby="demos-h">
     <div class="wrap">
       <div class="demo-group">
-        <div class="section-head"><h2 id="demos-h">演示</h2><p class="t-lead">一段完整的 10 分钟实机演示：光学斯格明子、矢量光束 UI 构建、本地影院与 MKV 直接播放；另附 Zero 与 BlueSpirit 的概念演示。</p></div>
+        <div class="section-head"><h2 id="demos-h">演示</h2><p class="t-lead">10 分钟实机演示：光学斯格明子、矢量光束、本地影院与 MKV 直放；另附概念演示。</p></div>
         <div class="demo-film"><p class="demo-title">Zero 产品演示 · 10:00</p><p class="demo-topics">光学斯格明子 · 矢量光束 · 本地影院 · MKV 直放</p><video controls preload="none" playsinline poster="assets/video/zero-demo10-poster.jpg" src="assets/video/Zero-Demo-10min.mp4" aria-label="Zero 10 分钟完整产品演示"></video><p class="demo-topics" style="margin:10px 0 0"><a class="link" href="assets/video/Zero-Demo-10min.mp4" download>下载 10 分钟演示视频</a></p></div>
       </div>
       <div class="demo-group">
@@ -566,7 +566,7 @@ footer .close__word { font-size: clamp(56px, 9vw, 128px); margin-top: var(--s-6)
           <div class="faq__item"><h3>Zero 支持哪些 Windows 版本？</h3><p>Windows 10/11 64 位。安装版与便携版均自带运行环境。</p></div>
           <div class="faq__item"><h3>需要自备模型 API Key 吗？</h3><p>需要。支持 DeepSeek、OpenAI、Anthropic、Gemini 与 Ollama；Key 经 Windows DPAPI 加密保存在本机。</p></div>
           <div class="faq__item"><h3>安装后还要装 Python 或 Optiland 吗？</h3><p>不用。包内含 Python 3.12、NumPy、SciPy、Matplotlib、Optiland 0.6.1、VTK 与 PowerShell 7。MATLAB 需本机安装，可选调用。</p></div>
-          <div class="faq__item"><h3>镜头库有多大？</h3><p>随包 1000 支主镜头，覆盖 Optiland 样例与部分 OCAD/LensVIEW 处方。自定义镜头放入 <span class="mono">Documents\Zero Lens Library</span> 扩展。</p></div>
+          <div class="faq__item"><h3>镜头库有多大？</h3><p>随包 1000+ 镜头库，覆盖成像、广角、反射、目视、变焦、红外等类别；可拓展自定义镜头与光学模组。</p></div>
         </div></div>
       </div>
     </div>
