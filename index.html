@@ -195,11 +195,12 @@ body { background: var(--p-bg); }
 .z-clip-list { padding: 8px; border-right: 1px solid rgb(245 241 232 / .1); display: grid; align-content: start; gap: 3px; }
 .z-clip { border: 1px solid transparent; background: none; color: #b8b1a4; text-align: left; border-radius: 7px; padding: 7px; display: grid; grid-template-columns: 38px 1fr; gap: 7px; align-items: center; cursor: pointer; font: inherit; }
 .z-clip:hover, .z-clip[aria-pressed="true"] { background: #1b1710; border-color: rgb(232 185 106 / .22); color: #f5f1e8; }
-.z-clip i { width: 38px; height: 30px; border-radius: 5px; background: var(--tone); }
+.z-clip i, .z-clip-thumb { width: 38px; height: 30px; border-radius: 5px; object-fit: cover; background: var(--tone); }
 .z-clip b { font-size: 10px; font-weight: 500; display: block; } .z-clip span { font: 400 9px/1 var(--font-mono); color: #a39c8d; }
 .z-preview { min-width: 0; display: grid; grid-template-rows: 1fr auto; padding: 10px; gap: 8px; }
 .z-screen { position: relative; border-radius: 8px; overflow: hidden; background: var(--tone, linear-gradient(135deg, #2b1c0c, #0b1a16)); border: 1px solid rgb(245 241 232 / .1); }
-.z-screen::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgb(0 0 0 / .55)); }
+.z-screen-video { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; }
+.z-screen::after { content: ""; position: absolute; inset: 0; z-index: 0; background: linear-gradient(180deg, transparent 45%, rgb(0 0 0 / .55)); }
 .z-screen-label { position: absolute; z-index: 1; left: 12px; bottom: 10px; font-size: 12px; font-weight: 500; }
 .z-screen-badge { position: absolute; z-index: 1; right: 10px; top: 10px; font: 500 9px/1 var(--font-mono); color: #f5f1e8; background: rgb(7 6 4 / .55); padding: 5px 7px; border-radius: 4px; }
 .z-transport { display: flex; align-items: center; gap: 9px; }
@@ -370,15 +371,19 @@ footer .close__word { font-size: clamp(56px, 9vw, 128px); margin-top: var(--s-6)
                 <div class="z-videoapp-bar"><b>本地素材</b><span>3 个片段</span><span class="sp"></span><span>预览</span></div>
                 <div class="z-videoapp-body">
                   <div class="z-clip-list">
-                    <button class="z-clip" type="button" data-tone="linear-gradient(135deg,#3b2a12,#0c2a26)" aria-pressed="true"><i style="--tone:linear-gradient(135deg,#3b2a12,#0c2a26)"></i><span><b>amber-orbit.mov</b><span>00:12</span></span></button>
-                    <button class="z-clip" type="button" data-tone="linear-gradient(135deg,#12343b,#2a1b0d)" aria-pressed="false"><i style="--tone:linear-gradient(135deg,#12343b,#2a1b0d)"></i><span><b>prism-pass.mov</b><span>00:08</span></span></button>
-                    <button class="z-clip" type="button" data-tone="linear-gradient(135deg,#243318,#3a2210)" aria-pressed="false"><i style="--tone:linear-gradient(135deg,#243318,#3a2210)"></i><span><b>lattice-build.mov</b><span>00:15</span></span></button>
+                    <button class="z-clip" type="button" data-src="assets/media/orb-loop.mov" data-poster="assets/media/orb-frame.jpg" aria-pressed="true"><img class="z-clip-thumb" src="assets/media/orb-frame.jpg" alt=""><span><b>orb-loop.mov</b><span>00:08</span></span></button>
+                    <button class="z-clip" type="button" data-src="assets/media/lens-loop.mov" data-poster="assets/media/lens-frame.jpg" aria-pressed="false"><img class="z-clip-thumb" src="assets/media/lens-frame.jpg" alt=""><span><b>lens-loop.mov</b><span>00:08</span></span></button>
+                    <button class="z-clip" type="button" data-src="assets/media/doe-loop.mov" data-poster="assets/media/doe-frame.jpg" aria-pressed="false"><img class="z-clip-thumb" src="assets/media/doe-frame.jpg" alt=""><span><b>doe-loop.mov</b><span>00:08</span></span></button>
                   </div>
                   <div class="z-preview">
-                    <div class="z-screen" data-screen style="--tone:linear-gradient(135deg,#3b2a12,#0c2a26)"><span class="z-screen-badge">LIVE</span><span class="z-screen-label" data-screen-label>amber-orbit.mov</span></div>
-                    <div class="z-transport"><button class="z-play" type="button" aria-label="播放" data-play>▶</button><span class="z-timeline"><i data-timeline></i></span><span data-time>00:12 / 00:12</span></div>
+                    <div class="z-screen" data-screen>
+                      <video class="z-screen-video" data-video muted loop playsinline autoplay preload="metadata" poster="assets/media/orb-frame.jpg" src="assets/media/orb-loop.mov"></video>
+                      <span class="z-screen-badge">PLAYING</span><span class="z-screen-label" data-screen-label>orb-loop.mov</span>
+                    </div>
+                    <div class="z-transport"><button class="z-play" type="button" aria-label="暂停" data-play>❚❚</button><span class="z-timeline"><i data-timeline style="--w:0%"></i></span><span data-time>00:00 / 00:08</span></div>
                   </div>
                 </div>
+              </div>
               </div>
             </div>
             <div class="z-inspector">
@@ -479,12 +484,19 @@ footer .close__word { font-size: clamp(56px, 9vw, 128px); margin-top: var(--s-6)
           <div class="z-videoapp-bar"><b>video-studio</b><span>liquid app</span><span class="sp"></span><span>自定义布局</span></div>
           <div class="z-videoapp-body">
             <div class="z-clip-list">
-              <button class="z-clip" type="button" aria-pressed="true"><i style="--tone:linear-gradient(135deg,#3b2a12,#0c2a26)"></i><span><b>amber-orbit.mov</b><span>00:12</span></span></button>
-              <button class="z-clip" type="button" aria-pressed="false"><i style="--tone:linear-gradient(135deg,#12343b,#2a1b0d)"></i><span><b>prism-pass.mov</b><span>00:08</span></span></button>
-              <button class="z-clip" type="button" aria-pressed="false"><i style="--tone:linear-gradient(135deg,#243318,#3a2210)"></i><span><b>lattice-build.mov</b><span>00:15</span></span></button>
+              <button class="z-clip" type="button" data-src="assets/media/orb-loop.mov" data-poster="assets/media/orb-frame.jpg" aria-pressed="true"><img class="z-clip-thumb" src="assets/media/orb-frame.jpg" alt=""><span><b>orb-loop.mov</b><span>00:08</span></span></button>
+              <button class="z-clip" type="button" data-src="assets/media/lens-loop.mov" data-poster="assets/media/lens-frame.jpg" aria-pressed="false"><img class="z-clip-thumb" src="assets/media/lens-frame.jpg" alt=""><span><b>lens-loop.mov</b><span>00:08</span></span></button>
+              <button class="z-clip" type="button" data-src="assets/media/doe-loop.mov" data-poster="assets/media/doe-frame.jpg" aria-pressed="false"><img class="z-clip-thumb" src="assets/media/doe-frame.jpg" alt=""><span><b>doe-loop.mov</b><span>00:08</span></span></button>
             </div>
-            <div class="z-preview"><div class="z-screen" style="--tone:linear-gradient(135deg,#3b2a12,#0c2a26)"><span class="z-screen-badge">PREVIEW</span><span class="z-screen-label">amber-orbit.mov</span></div><div class="z-transport"><button class="z-play" type="button" aria-label="播放">▶</button><span class="z-timeline"><i style="--w:42%"></i></span><span>00:05 / 00:12</span></div></div>
+            <div class="z-preview">
+              <div class="z-screen" data-screen>
+                <video class="z-screen-video" data-video muted loop playsinline autoplay preload="metadata" poster="assets/media/orb-frame.jpg" src="assets/media/orb-loop.mov"></video>
+                <span class="z-screen-badge">PLAYING</span><span class="z-screen-label" data-screen-label>orb-loop.mov</span>
+              </div>
+              <div class="z-transport"><button class="z-play" type="button" aria-label="暂停" data-play>❚❚</button><span class="z-timeline"><i data-timeline style="--w:0%"></i></span><span data-time>00:00 / 00:08</span></div>
+            </div>
           </div>
+        </div></div>
         </div></div>
       </div>
     </div>
@@ -494,10 +506,10 @@ footer .close__word { font-size: clamp(56px, 9vw, 128px); margin-top: var(--s-6)
     <div class="wrap">
       <div class="demo-group">
         <div class="section-head"><h2 id="demos-h">两段演示，都是实机操作</h2><p class="t-lead">第一段是 Zero 产品演示；第二段是 Zero 与 BlueSpirit 的概念演示。点击播放，不自动开始。</p></div>
-        <div class="demo-film"><p class="demo-title">Zero 产品演示 · 03:16</p><p class="demo-topics">语音唤醒 · 工具链 · 液态 UI · 光学实验</p><video controls preload="none" playsinline poster="assets/video/zero-demo-poster.jpg" src="https://github.com/Alice-P197/Zero/releases/latest/download/Zero-Demo.mp4" aria-label="Zero 产品演示视频"></video></div>
+        <div class="demo-film"><p class="demo-title">Zero 产品演示 · 03:16</p><p class="demo-topics">语音唤醒 · 工具链 · 液态 UI · 光学实验</p><video controls preload="none" playsinline poster="assets/video/zero-demo-poster.jpg" src="assets/video/Zero-Demo.mp4" aria-label="Zero 产品演示视频"></video></div>
       </div>
       <div class="demo-group">
-        <div class="demo-film demo-film--concept"><p class="demo-title">BlueSpirit × Zero 概念演示 · 05:00</p><p class="demo-topics">镜头设计 · 分析窗口 · DOE · 桌面操作</p><video controls preload="none" playsinline poster="assets/video/zero-concept-poster.jpg" src="https://github.com/Alice-P197/Zero/releases/latest/download/Zero-Concept-Demo.mp4" aria-label="BlueSpirit 与 Zero 概念演示视频"></video></div>
+        <div class="demo-film demo-film--concept"><p class="demo-title">BlueSpirit × Zero 概念演示 · 05:00</p><p class="demo-topics">镜头设计 · 分析窗口 · DOE · 桌面操作</p><video controls preload="none" playsinline poster="assets/video/zero-concept-poster.jpg" src="assets/video/Zero-Concept-Demo.mp4" aria-label="BlueSpirit 与 Zero 概念演示视频"></video></div>
       </div>
     </div>
   </section>

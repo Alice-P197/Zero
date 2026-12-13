@@ -182,7 +182,8 @@ function drawSpot(canvas, axes) {
   const colors = ['#70a9d8', '#e59a52', '#79b98f'];
   axes.slice(0, 3).forEach((axis, i) => {
     const left = i * (colW + gap) + 28;
-    const box = plotBox(colW - 6, h, left, 10, 18, 34);
+    const size = Math.min(colW - 42, h - 56);
+    const box = { x: left, y: 18, w: size, h: size };
     const { xs, ys } = drawAxes(ctx, box, axis.xlim, axis.ylim, axis.xticks, axis.yticks, 'X (mm)', i === 0 ? 'Y (mm)' : '');
     ctx.save();
     ctx.beginPath(); ctx.rect(box.x, box.y, box.w, box.h); ctx.clip();
@@ -331,34 +332,58 @@ async function initMiniOptics() {
 }
 
 function initVideoApps() {
+  const fmt = (v) => {
+    if (!Number.isFinite(v) || v < 0) return '00:00';
+    const m = Math.floor(v / 60);
+    const sec = Math.floor(v % 60);
+    return `${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
+  };
   document.querySelectorAll('.z-videoapp').forEach((app) => {
+    const video = app.querySelector('video[data-video]');
     const screen = app.querySelector('.z-screen');
     const label = app.querySelector('.z-screen-label');
     const timeline = app.querySelector('[data-timeline]');
     const time = app.querySelector('[data-time]');
     const play = app.querySelector('.z-play');
-    let current = '00:12';
+    const setPlaying = (on) => {
+      if (!play) return;
+      play.textContent = on ? '❚❚' : '▶';
+      play.setAttribute('aria-label', on ? '暂停' : '播放');
+    };
+    const paint = () => {
+      if (!video) return;
+      if (timeline) timeline.style.setProperty('--w', `${video.duration ? (video.currentTime / video.duration) * 100 : 0}%`);
+      if (time) time.textContent = `${fmt(video.currentTime)} / ${fmt(video.duration)}`;
+    };
+    if (video) {
+      video.addEventListener('play', () => setPlaying(true));
+      video.addEventListener('pause', () => setPlaying(false));
+      video.addEventListener('timeupdate', paint);
+      video.addEventListener('loadedmetadata', paint);
+      setPlaying(!video.paused);
+    }
     app.querySelectorAll('.z-clip').forEach((clip) => {
       clip.addEventListener('click', () => {
         app.querySelectorAll('.z-clip').forEach((c) => c.setAttribute('aria-pressed', String(c === clip)));
         const tone = clip.querySelector('i')?.style.getPropertyValue('--tone') || clip.dataset.tone;
         if (screen && tone) screen.style.setProperty('--tone', tone);
         const name = clip.querySelector('b')?.textContent || '';
-        const dur = clip.querySelector('span span')?.textContent || clip.querySelector('span')?.textContent || '00:12';
-        current = dur.trim();
         if (label) label.textContent = name;
+        if (video && clip.dataset.src) {
+          video.pause();
+          video.src = clip.dataset.src;
+          if (clip.dataset.poster) video.poster = clip.dataset.poster;
+          video.load();
+          video.play().catch(() => setPlaying(false));
+        }
         if (timeline) timeline.style.setProperty('--w', '0%');
-        if (time) time.textContent = `00:00 / ${current}`;
       });
     });
     if (play) {
       play.addEventListener('click', () => {
-        const on = play.getAttribute('aria-pressed') === 'true';
-        play.setAttribute('aria-pressed', String(!on));
-        play.textContent = on ? '▶' : '❚❚';
-        play.setAttribute('aria-label', on ? '播放' : '暂停');
-        if (timeline) timeline.style.setProperty('--w', on ? '12%' : '42%');
-        if (time) time.textContent = on ? `00:01 / ${current}` : `00:05 / ${current}`;
+        if (!video) return;
+        if (video.paused) video.play().catch(() => setPlaying(false));
+        else video.pause();
       });
     }
   });
