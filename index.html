@@ -246,6 +246,21 @@ body { background: var(--p-bg); }
 .lens-note { margin: 14px 0 0; color: var(--p-muted); font-size: 15px; line-height: 1.6; }
 .optics-demo-link { margin: 18px 0 0; }
 
+/* the two demo films flow in the section rather than sharing two fixed 100svh rows:
+   at a short window a 500px film was taller than its row and ran into the next title */
+#demos { height: auto; min-height: 0; }
+#demos > .wrap { display: flex; flex-direction: column; gap: var(--s-9); height: auto; min-height: 0; }
+@media (max-width: 639px) { #demos > .wrap { gap: var(--s-8); } }
+/* a short window cannot hold the closing band's word and the stacked links in one screen:
+   let the band grow past 100svh instead of laying the word over the links */
+footer.closing { height: auto; min-height: 100svh; }
+footer.closing > .wrap { height: auto; min-height: calc(100svh - var(--padt) - var(--padb) - var(--bar)); }
+/* the footer's link columns sit below its one line, not beside it */
+@media (min-width: 1024px) {
+  .closing__links .grid > .span-4:first-child { grid-column: 1 / -1; }
+  .closing__links .grid > .footer__col { grid-column: auto / span 4; }
+}
+
 /* ---- download ---- */
 .download-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 32px; }
 .download-card { background: #100e0a; border: 1px solid rgb(245 241 232 / .12); border-radius: 14px; padding: 28px; display: grid; gap: 12px; align-content: start; }
@@ -325,7 +340,7 @@ body { background: var(--p-bg); }
 .section-orb { position: absolute; right: -12%; top: 8%; width: min(56vw, 720px); opacity: .12; pointer-events: none; -webkit-mask-image: radial-gradient(circle, #000 30%, transparent 70%); mask-image: radial-gradient(circle, #000 30%, transparent 70%); }
 .section-orb--download { right: -18%; top: -10%; width: min(46vw, 560px); opacity: .1; }
 #capabilities, #download { position: relative; overflow: hidden; }
-footer .close__word { font-size: clamp(56px, 9vw, 128px); margin-top: var(--s-6); overflow: visible; }
+footer .close__word { font-size: clamp(56px, 9vw, 128px); margin-top: auto; overflow: visible; }
 /* narrow card copy and the footer line: even the lines so no two-character tail ("归档。") is left alone */
 .card > p, .footer__lede { text-wrap: balance; }
 /* a tall desktop: the hero line holds two even lines instead of a typed-out third ("PowerShell 7。") */
