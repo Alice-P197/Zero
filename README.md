@@ -12,11 +12,12 @@ Zero 是 Windows 桌面 AI 智能体：桌面光球接收语音或文字，调�
 
 | 版本 | 文件 | 说明 |
 | --- | --- | --- |
-| 安装版（约 677 MB） | [`Zero-Setup.exe`](https://github.com/Alice-P197/Zero/releases/latest/download/Zero-Setup.exe) | 安装到本机，创建开始菜单和桌面快捷方式，可从 Windows 设置中卸载 |
-| 便携版（约 677 MB） | [`Zero-Portable.exe`](https://github.com/Alice-P197/Zero/releases/latest/download/Zero-Portable.exe) | 单个 exe，双击运行，不写安装目录，适合移动硬盘或临时机器 |
-| 校验 | [`SHA256SUMS.txt`](https://github.com/Alice-P197/Zero/releases/latest/download/SHA256SUMS.txt) | 两个安装包的 SHA256 |
+| 安装版 · 推荐 | [`Zero-Setup.exe`](https://github.com/Alice-P197/Zero/releases/latest/download/Zero-Setup.exe) | 品牌欢迎页 + 首次启动引导（模型 Key、麦克风、可选声纹），可从 Windows 设置卸载 |
+| 便携版 · exe | [`Zero-Portable.exe`](https://github.com/Alice-P197/Zero/releases/latest/download/Zero-Portable.exe) | 单个 exe，双击运行；首次启动解压约 1–3 分钟并显示启动画面，不要重复双击 |
+| 便携版 · zip | [`Zero-Portable.zip`](https://github.com/Alice-P197/Zero/releases/latest/download/Zero-Portable.zip) | 解压一次得到文件夹，之后直接运行 `Zero.exe`，适合固定放在移动硬盘 |
+| 校验 | [`SHA256SUMS.txt`](https://github.com/Alice-P197/Zero/releases/latest/download/SHA256SUMS.txt) | 三个包的 SHA256 |
 
-系统要求：Windows 10 / Windows 11，64 位。首次启动需要配置你自己的模型 API Key。
+系统要求：Windows 10 / Windows 11，64 位。首次启动需要配置你自己的模型 API Key；SmartScreen 提示时点「更多信息 → 仍要运行」。
 
 ### 安装包自带什么
 
@@ -35,10 +36,10 @@ MATLAB 不随包分发。检测到本机已安装 MATLAB 时，Zero 可以调用
 
 ## 第一次启动
 
-1. 安装或双击便携版，启动 Zero。
-2. 右键桌面上的 Zero 光球，选择「设置」。
-3. 在「模型与密钥」里填写一个提供商的 API Key。支持 DeepSeek、OpenAI、Anthropic、Google Gemini、任意 OpenAI 兼容接口与本地 Ollama。
-4. 回到光球，用语音或文字开始任务。
+1. 安装版或便携版启动 Zero；首次启动会打开配置引导（也可点「稍后配置」）。
+2. 选择模型厂商并粘贴 API Key。支持 DeepSeek、OpenAI、Anthropic、Google Gemini、任意 OpenAI 兼容接口与本地 Ollama。
+3. 选择麦克风并测试电平，可选录入声纹；之后在设置里随时能改。
+4. 回到光球，用语音、文字或 `Ctrl+Alt+X` 快速截图开始任务。
 
 API Key 使用 Windows DPAPI 加密后保存在本机，不会写进安装包或日志。发布包不包含任何可用的 Key。
 
@@ -62,7 +63,7 @@ API Key 使用 Windows DPAPI 加密后保存在本机，不会写进安装包或
 - 界面库自动保存可复用模板；新任务可以调用已保存的界面。
 - 四种构建动效：光点、液滴、晶格、光圈。
 - 数据图表使用 Canvas 原生绘制，支持缩放、平移、悬停读数与弹出大窗。
-- 界面里的应用通过受限 postMessage 桥调用 Agent、文件和打开路径，不暴露任意系统工具。
+- 界面默认在沙箱运行，也可在设置里切到开放模式：网络、文件、命令、截图、后台任务经主进程能力桥授权与审计，按界面指纹记住授权。
 
 ### 3. 光学工作台
 

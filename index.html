@@ -263,7 +263,7 @@ footer.closing > .wrap { height: auto; min-height: calc(100svh - var(--padt) - v
 }
 
 /* ---- download ---- */
-.download-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 32px; }
+.download-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 32px; }
 .download-card { background: #100e0a; border: 1px solid rgb(245 241 232 / .12); border-radius: 14px; padding: 28px; display: grid; gap: 12px; align-content: start; }
 .download-card h3 { margin: 0; font-size: 22px; font-weight: 500; }
 .download-card p { margin: 0; color: #cfc8ba; font-size: 15px; line-height: 1.55; }
@@ -373,7 +373,7 @@ footer .close__word { font-size: clamp(56px, 9vw, 128px); margin-top: auto; over
   <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text">
       <div class="hero__c">
-        <p class="pill">Zero 0.1.0 <span class="muted">Windows 10/11 · 1000+ 镜头库</span></p>
+        <p class="pill">Zero 0.2.0 <span class="muted">Windows 10/11 · 1000+ 镜头库</span></p>
         <h1 id="hero-h">Zero：Windows 桌面 AI 智能体</h1>
         <p class="hero__lead">Zero 接收语音或文字，调用浏览器、终端、文件与光学工具，把结果组织成可继续操作的液态 UI；安装包自带完整运行环境。</p>
         <div class="btn-row"><a class="btn btn--primary" href="https://github.com/Alice-P197/Zero/releases/latest/download/Zero-Setup.exe">下载 Zero</a><a class="btn btn--secondary" href="https://github.com/Alice-P197/Zero/releases/latest/download/Zero-Portable.exe">下载便携版</a></div>
@@ -591,12 +591,13 @@ footer .close__word { font-size: clamp(56px, 9vw, 128px); margin-top: auto; over
   <section class="section" id="download" style="--hm: 1" aria-labelledby="download-h">
     <img class="section-orb section-orb--download" src="assets/orb.jpg" alt="" aria-hidden="true">
     <div class="wrap">
-      <div class="section-head"><h2 id="download-h">下载 Zero</h2><p class="t-lead">Windows 10/11 x64，约 677 MB，均自带运行环境。</p></div>
+      <div class="section-head"><h2 id="download-h">下载 Zero 0.2</h2><p class="t-lead">Windows 10/11 x64，自带运行环境。推荐安装版；不想安装就选解压一次即用的 zip 便携版。</p></div>
       <div class="download-grid">
-        <article class="download-card"><h3>Zero 安装版</h3><span class="download-file">Zero-Setup.exe</span><p>安装到本机，创建开始菜单与桌面快捷方式，可从 Windows 设置卸载。</p><a class="btn btn--primary" href="https://github.com/Alice-P197/Zero/releases/latest/download/Zero-Setup.exe">下载 Zero</a></article>
-        <article class="download-card"><h3>Zero 便携版</h3><span class="download-file">Zero-Portable.exe</span><p>单个 exe，双击运行，不写安装目录，适合移动硬盘或临时机器。</p><a class="btn btn--secondary" href="https://github.com/Alice-P197/Zero/releases/latest/download/Zero-Portable.exe">下载便携版</a></article>
+        <article class="download-card"><h3>Zero 安装版 · 推荐</h3><span class="download-file">Zero-Setup-0.2.0.exe</span><p>品牌化欢迎页与首次启动引导：填写模型 Key、选择麦克风，然后直接开始。可从 Windows 设置卸载。</p><a class="btn btn--primary" href="https://github.com/Alice-P197/Zero/releases/latest/download/Zero-Setup.exe">下载安装版</a></article>
+        <article class="download-card"><h3>Zero 便携版 · 单个 exe</h3><span class="download-file">Zero-Portable-0.2.0.exe</span><p>双击运行，不写安装目录。首次启动会解压运行文件，约 1–3 分钟并显示启动画面；请不要重复双击。</p><a class="btn btn--secondary" href="https://github.com/Alice-P197/Zero/releases/latest/download/Zero-Portable.exe">下载便携 exe</a></article>
+        <article class="download-card"><h3>Zero 便携版 · zip</h3><span class="download-file">Zero-0.2.0-win.zip</span><p>解压一次得到文件夹，之后直接运行 <code>Zero.exe</code>，不重复解压。适合固定放在移动硬盘或测试机。</p><a class="btn btn--secondary" href="https://github.com/Alice-P197/Zero/releases/latest/download/Zero-Portable.zip">下载 zip 便携版</a></article>
       </div>
-      <div class="download-notes"><span>内置 <b>Python 3.12 · Optiland 0.6.1 · VTK 9.6 · PowerShell 7.7</b></span><span>首次启动需配置模型 API Key</span><a class="link" href="https://github.com/Alice-P197/Zero/releases/latest/download/SHA256SUMS.txt">查看 SHA256 校验</a></div>
+      <div class="download-notes"><span>内置 <b>Python 3.12 · Optiland 0.6.1 · VTK 9.6 · PowerShell 7.7</b></span><span>首次启动：填 API Key → 选麦克风 → 可选声纹</span><span>SmartScreen 提示时点「更多信息 → 仍要运行」</span><a class="link" href="https://github.com/Alice-P197/Zero/releases/latest/download/SHA256SUMS.txt">查看 SHA256 校验</a></div>
       <div class="runtime-strip" data-visual role="img" aria-label="Zero 内置运行时：Python、Optiland、VTK、PowerShell 与 Electron Node">
         <div class="runtime-head"><b>runtime.lock</b><span>随安装包分发</span></div>
         <div class="runtime-row"><span>python</span><b>3.12.16</b><span>embeddable</span></div>
