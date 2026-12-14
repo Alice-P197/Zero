@@ -12,9 +12,9 @@ Zero 是 Windows 桌面 AI 智能体：桌面光球接收语音或文字，调�
 
 | 版本 | 文件 | 说明 |
 | --- | --- | --- |
-| 安装版 · 推荐 | [`Zero-Setup.exe`](https://github.com/Alice-P197/Zero/releases/latest/download/Zero-Setup.exe) | 品牌欢迎页 + 首次启动引导（模型 Key、麦克风、可选声纹），可从 Windows 设置卸载 |
-| 便携版 · exe | [`Zero-Portable.exe`](https://github.com/Alice-P197/Zero/releases/latest/download/Zero-Portable.exe) | 单个 exe，双击运行；首次启动解压约 1–3 分钟并显示启动画面，不要重复双击 |
-| 便携版 · zip | [`Zero-Portable.zip`](https://github.com/Alice-P197/Zero/releases/latest/download/Zero-Portable.zip) | 解压一次得到文件夹，之后直接运行 `Zero.exe`，适合固定放在移动硬盘 |
+| 安装版 · 推荐 | [`Zero-Setup.exe`](https://github.com/Alice-P197/Zero/releases/latest/download/Zero-Setup-0.2.0.exe) | 品牌欢迎页 + 首次启动引导（模型 Key、麦克风、可选声纹），可从 Windows 设置卸载 |
+| 便携版 · exe | [`Zero-Portable.exe`](https://github.com/Alice-P197/Zero/releases/latest/download/Zero-Portable-0.2.0.exe) | 单个 exe，双击运行；首次启动解压约 1–3 分钟并显示启动画面，不要重复双击 |
+| 便携版 · zip | [`Zero-Portable.zip`](https://github.com/Alice-P197/Zero/releases/latest/download/Zero-0.2.0-win.zip) | 解压一次得到文件夹，之后直接运行 `Zero.exe`，适合固定放在移动硬盘 |
 | 校验 | [`SHA256SUMS.txt`](https://github.com/Alice-P197/Zero/releases/latest/download/SHA256SUMS.txt) | 三个包的 SHA256 |
 
 系统要求：Windows 10 / Windows 11，64 位。首次启动需要配置你自己的模型 API Key；SmartScreen 提示时点「更多信息 → 仍要运行」。
