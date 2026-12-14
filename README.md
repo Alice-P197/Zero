@@ -19,6 +19,14 @@ Zero 是 Windows 桌面 AI 智能体：桌面光球接收语音或文字，调�
 
 系统要求：Windows 10 / Windows 11，64 位。首次启动需要配置你自己的模型 API Key；SmartScreen 提示时点「更多信息 → 仍要运行」。
 
+### 0.2.0 SHA256
+
+```text
+d061e973a32b28447af66a4f895acf2282c3ce6040b2ef68a072edcec731fdf1  Zero-Setup-0.2.0.exe
+6bcf63e9eb853759b33ee2948282cddea1c814970614d8f0346221165d536fb0  Zero-Portable-0.2.0.exe
+71728fc85d105e3ee47f56dffaabba5fdd3bc5f496b793710e0f1462d6c7e168  Zero-0.2.0-win.zip
+```
+
 ### 安装包自带什么
 
 发布包包含以下运行时，目标机器不需要预装 Python、Optiland 或 PowerShell 7：
