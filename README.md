@@ -12,17 +12,17 @@ Zero 是 Windows 桌面 AI 智能体：桌面光球接收语音或文字，调�
 
 | 版本 | 文件 | 说明 |
 | --- | --- | --- |
-| 安装版 · 推荐 | [`Zero-Setup.exe`](https://github.com/Alice-P197/Zero/releases/latest/download/Zero-Setup-0.2.0.exe) | 品牌欢迎页 + 首次启动引导（模型 Key、麦克风、可选声纹），可从 Windows 设置卸载 |
-| 便携版 · exe | [`Zero-Portable.exe`](https://github.com/Alice-P197/Zero/releases/latest/download/Zero-Portable-0.2.0.exe) | 单个 exe，双击运行；首次启动解压约 1–3 分钟并显示启动画面，不要重复双击 |
+| 安装版 · 推荐 | [`Zero-Setup.exe`](https://github.com/Alice-P197/Zero/releases/latest/download/Zero-Setup-0.2.1.exe) | 品牌欢迎页 + 首次启动引导（模型 Key、麦克风、可选声纹），可从 Windows 设置卸载 |
+| 便携版 · exe | [`Zero-Portable.exe`](https://github.com/Alice-P197/Zero/releases/latest/download/Zero-Portable-0.2.1.exe) | 单个 exe，双击运行；首次启动解压约 1–3 分钟并显示启动画面，不要重复双击 |
 | 校验 | [`SHA256SUMS.txt`](https://github.com/Alice-P197/Zero/releases/latest/download/SHA256SUMS.txt) | 两个包的 SHA256 |
 
 系统要求：Windows 10 / Windows 11，64 位。首次启动需要配置你自己的模型 API Key；SmartScreen 提示时点「更多信息 → 仍要运行」。
 
-### 0.2.0 SHA256
+### 0.2.1 SHA256
 
 ```text
-db45d93e561d5524dc35f30aebca7bfb4dab179092a4618db0d5456d65c19933  Zero-Setup-0.2.0.exe
-6b27be50c3e4628deec6592457c751f938aa0dbc2eea032ae63379013a3a6f54  Zero-Portable-0.2.0.exe
+9a9da88c38c1b788918f520f3e9f8da93874aa26d5d693e95b6ee9c5abfc6f5e  Zero-Setup-0.2.1.exe
+dcafa78221fceeb5317b8b4318725e1e01a37e079854c1606ccd524cc98a2598  Zero-Portable-0.2.1.exe
 ```
 
 ### 安装包自带什么
