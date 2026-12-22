@@ -12,7 +12,7 @@ Zero 是 Windows 桌面 AI 助手：通过语音或文字下达指令，自主�
 
 | 版本 | 文件 | 说明 |
 | --- | --- | --- |
-| 安装版 | [`Zero-Setup-0.5.0.exe`](https://github.com/Alice-P197/Zero/releases/latest/download/Zero-Setup-0.5.0.exe) | Windows 10 / 11（64 位），约 754 MB；内置全部技能（136 个） |
+| 安装版 | [`Zero-Setup-0.5.0.exe`](https://github.com/Alice-P197/Zero/releases/latest/download/Zero-Setup-0.5.0.exe) | Windows 10 / 11（64 位），约 792 MB；内置全部技能（136 个） |
 
 内置技能涵盖办公与邮件、Blender 建模、COMSOL、MATLAB、Zemax、Optiland、光学设计与仿真等。安装包已包含所需组件，无需额外安装。
 
