@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Zero — 说句话，事就办了。</title>
-<meta name="description" content="Zero 是住在 Windows 电脑里的助手。叫一声「你好 Zero」，放歌、发邮件、查资料、操作软件，说句话就帮你做完。">
+<title>Zero — Windows 桌面 AI 助手</title>
+<meta name="description" content="Zero 是 Windows 桌面 AI 助手：自己看屏幕、动鼠标，替你操作软件、发邮件、查资料、做光学设计。">
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Zero — 说句话，事就办了。">
-<meta property="og:description" content="叫一声「你好 Zero」，它自己看屏幕、动鼠标，把事做完。">
+<meta property="og:title" content="Zero — Windows 桌面 AI 助手">
+<meta property="og:description" content="说句话，事就办了。Zero 自己看屏幕、动鼠标，把电脑上的事做完。">
 <meta property="og:image" content="https://alice-p197.github.io/Zero/assets/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://alice-p197.github.io/Zero/">
@@ -364,6 +364,9 @@ footer .close__word { font-size: clamp(56px, 9vw, 128px); margin-top: auto; over
 .z-now-bar i { display: block; width: 46%; height: 100%; background: #e8b96a; }
 .z-mini-metrics span, .z-mini-metrics b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
+.hero--centred .hero__lead { text-wrap: balance; }
+#voice .section-head .t-lead { text-wrap: balance; }
+
 /* ---- 01 voice ---- */
 .voice-grid { margin-top: 32px; align-items: start; }
 .voice-steps { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgb(245 241 232 / .14); }
@@ -447,6 +450,19 @@ main > #film { height: auto; }
 /* ---- optics copy tweak ---- */
 #optics .optics-copy p:last-child { margin-bottom: 0; }
 
+.z-res-ico { flex: none; width: 62px; height: 62px; border-radius: 12px; display: grid; place-items: center; background: #221b11; border: 1px solid rgb(232 185 106 / .28); color: #e8b96a; font: 500 11px/1 var(--font-mono); letter-spacing: .08em; }
+.z-now-bar--full i { width: 100%; }
+#more .panel { aspect-ratio: 16 / 11; }
+#more .panel .z-frag { padding: 16px; display: flex; flex-direction: column; height: 100%; }
+#more .z-frag-head { margin-bottom: 10px; }
+#more .z-trace-row { grid-template-columns: 16px 58px minmax(0, 1fr); gap: 7px; padding: 7px 0; font-size: 10px; }
+#more .z-trace-row time { display: none; }
+#more .z-frag-head .ok { color: #73d2b6; }
+.mail-row { display: flex; gap: 10px; align-items: baseline; padding: 7px 0; border-bottom: 1px solid rgb(245 241 232 / .08); }
+.mail-row span { flex: none; width: 40px; font: 400 9.5px/1.4 var(--font-mono); color: #87847d; }
+.mail-row b { min-width: 0; font-size: 11.5px; font-weight: 500; color: #f5f1e8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mail-body { margin-top: 10px; padding: 8px 10px; border-radius: 7px; background: #14110c; border: 1px solid rgb(245 241 232 / .08); font-size: 10.5px; line-height: 1.65; color: #a39c8d; }
+
 /* ---- download 0.5.0 ---- */
 .download-grid--one { grid-template-columns: minmax(0, 560px); }
 #download .download-card p { text-wrap: pretty; }
@@ -503,26 +519,26 @@ main > #film { height: auto; }
       <div class="hero__c">
         <p class="pill">Zero 0.5.0 <span class="muted">Windows 10 / 11 · 免费</span></p>
         <h1 id="hero-h">说句话，事就办了。</h1>
-        <p class="hero__lead">叫一声「你好 Zero」，它自己看屏幕、动鼠标，把事做完。</p>
-        <div class="btn-row"><a class="btn btn--primary" href="#download">下载 Zero</a><a class="btn btn--secondary" href="#film">看实录 · 07:53</a></div>
+        <p class="hero__lead">Zero 是 Windows 桌面 AI 助手：自己看屏幕、动鼠标，替你操作软件、发邮件、查资料。</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#download">下载 Zero</a><a class="btn btn--secondary" href="#film">看产品实录</a></div>
       </div>
-      <div class="hero__window" data-fx="gradient-mesh" data-fx-seed="19" data-fx-params='{"speed":0.035,"lines":0,"warp":0.55,"relief":0.38,"softness":0.72,"calmX":0.5,"calmY":0.5}' data-fx-palette='{"bg":"#0b0a08","surface":"#14110c","ink":"#f5f1e8","muted":"#87847d","accent":"#e8b96a"}' role="img" aria-label="Zero 收到语音指令，打开网易云音乐播放 The End of the World 并切换为单曲循环">
+      <div class="hero__window" data-fx="gradient-mesh" data-fx-seed="19" data-fx-params='{"speed":0.035,"lines":0,"warp":0.55,"relief":0.38,"softness":0.72,"calmX":0.5,"calmY":0.5}' data-fx-palette='{"bg":"#0b0a08","surface":"#14110c","ink":"#f5f1e8","muted":"#87847d","accent":"#e8b96a"}' role="img" aria-label="Zero 收到语音指令，把下载文件夹里的报表汇总成一份带图表的周报并保存到工作区">
         <div class="ly-piece z-window" aria-hidden="true">
           <div class="z-bar"><span class="z-dots"><i></i><i></i><i></i></span><b>Zero</b><span class="mono">/ 语音</span><span class="sp"></span><span class="mono">正在回答</span></div>
           <div class="z-hero-grid" aria-hidden="true">
             <div class="z-chat">
-              <div class="z-msg me">打开网易云音乐，播放 Sienna Spiro 的 The End of the World，单曲循环。</div>
-              <div class="z-tool"><span><b>看屏幕</b> 找到网易云音乐 <em>0.3 s</em></span><span><b>搜歌</b> The End of the World <em>1.1 s</em></span><span><b>点播放</b> 切到单曲循环 <em>0.8 s</em></span></div>
-              <div class="z-msg z-answer">放好了。正在单曲循环播放 The End of the World — SIENNA SPIRO。</div>
+              <div class="z-msg me">把下载文件夹里的三份报表汇总成一份周报，做成带图表的文档。</div>
+              <div class="z-tool"><span><b>读取</b> 3 份报表文件 <em>0.4 s</em></span><span><b>汇总</b> 数据与图表 <em>1.2 s</em></span><span><b>导出</b> 周报.docx <em>0.6 s</em></span></div>
+              <div class="z-msg z-answer">周报已生成：3 份报表合并完成，含 2 张图表，已保存到工作区。</div>
             </div>
             <div class="z-mini z-now">
-              <div class="z-mini-head"><b>正在播放</b><span>网易云音乐</span><span class="z-live">● 单曲循环</span></div>
+              <div class="z-mini-head"><b>任务结果</b><span>工作区</span><span class="z-live">● 已完成</span></div>
               <div class="z-now-card">
-                <div class="z-now-disc"><span></span></div>
-                <div class="z-now-meta"><b>The End of the World</b><span>SIENNA SPIRO</span></div>
+                <div class="z-res-ico">DOC</div>
+                <div class="z-now-meta"><b>周报.docx</b><span>1.8 MB · 已保存</span></div>
               </div>
-              <div class="z-now-bar"><i></i></div>
-              <div class="z-mini-metrics"><span>歌手<b>SIENNA SPIRO</b></span><span>模式<b>单曲循环</b></span><span>窗口<b>自动打开</b></span></div>
+              <div class="z-now-bar z-now-bar--full"><i></i></div>
+              <div class="z-mini-metrics"><span>来源<b>3 份报表</b></span><span>图表<b>2 张</b></span><span>状态<b>已完成</b></span></div>
             </div>
           </div>
         </div>
@@ -532,16 +548,16 @@ main > #film { height: auto; }
 
   <section class="section" id="voice" style="--h: 1" aria-labelledby="voice-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="voice-h">开口就行。</h2><p class="t-lead">不用打字，也不用翻菜单。叫一声「你好 Zero」，把要做的事说出来就行。</p></div>
+      <div class="section-head"><h2 id="voice-h">开口就行。</h2><p class="t-lead">说一句「你好 Zero」就能唤醒。不用打字，也不用翻菜单。</p></div>
       <div class="grid voice-grid">
         <div class="span-5 voice-copy">
           <ol class="voice-steps">
-            <li><i>01</i><div><b>叫一声</b><span>「你好 Zero」</span></div></li>
-            <li><i>02</i><div><b>说要做什么</b><span>一句话就够</span></div></li>
-            <li><i>03</i><div><b>它去做</b><span>做完告诉你</span></div></li>
+            <li><i>01</i><div><b>唤醒</b><span>「你好 Zero」</span></div></li>
+            <li><i>02</i><div><b>说任务</b><span>一句话说清要做什么</span></div></li>
+            <li><i>03</i><div><b>它执行</b><span>做完核对并汇报</span></div></li>
           </ol>
           <p class="voice-also">它也听得懂</p>
-          <div class="chips"><span>下一首</span><span>停止播放</span><span>把音量调到 40%</span><span>把鼠标移到屏幕中间</span><span>打开设置</span><span>打开记事本</span><span>收起光球</span><span>上网查一下</span></div>
+          <div class="chips"><span>打开应用</span><span>下一首</span><span>停止播放</span><span>把音量调到 40%</span><span>最大化窗口</span><span>打开设置</span><span>上网查一下</span><span>整理文件</span></div>
           <p class="voice-note">不想开口的时候，打字也一样。</p>
         </div>
         <div class="span-7">
@@ -549,16 +565,16 @@ main > #film { height: auto; }
             <div class="z-bar"><span class="z-dots"><i></i><i></i><i></i></span><b>Zero</b><span class="mono">/ 语音</span><span class="sp"></span><span class="voice-island"><span class="dot"></span>正在听<span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span></div>
             <div class="voice-transcript">
               <div class="voice-turn">
-                <div class="z-msg me">「你好 Zero，放首《The End of the World》，单曲循环。」</div>
-                <div class="z-msg voice-reply"><span class="voice-orb"></span><span>放好了。正在单曲循环播放 The End of the World — SIENNA SPIRO。</span></div>
+                <div class="z-msg me">「打开浏览器，查一下今天的行业新闻，整理成三条要点。」</div>
+                <div class="z-msg voice-reply"><span class="voice-orb"></span><span>已查好。三条要点和来源链接都整理在当前会话里。</span></div>
               </div>
               <div class="voice-turn">
-                <div class="z-msg me">「今天是什么日子？」</div>
-                <div class="z-msg voice-reply"><span class="voice-orb"></span><span>今天是冬至。过了今天，白昼就一天天长起来了；北方吃饺子，南方吃汤圆。</span></div>
+                <div class="z-msg me">「把工作区里的报告发给项目组，主题写本周进度。」</div>
+                <div class="z-msg voice-reply"><span class="voice-orb"></span><span>邮件已发送，报告已作为附件一并发出。</span></div>
               </div>
               <div class="voice-turn">
-                <div class="z-msg me">「用 163 邮箱给我发封邮件，主题冬至快乐，署名 Zero。」</div>
-                <div class="z-msg voice-reply"><span class="voice-orb"></span><span>邮件已发送到你的 QQ 邮箱：主题冬至快乐，正文是冬至快乐，记得吃饺子，署名 Zero。</span></div>
+                <div class="z-msg me">「把下载目录里的文件按项目归类，列一份清单。」</div>
+                <div class="z-msg voice-reply"><span class="voice-orb"></span><span>已整理到 3 个项目文件夹，清单已生成。</span></div>
               </div>
             </div>
           </div>
@@ -570,35 +586,35 @@ main > #film { height: auto; }
   <section class="film-sec" id="film" aria-labelledby="film-h">
     <div class="film-glow" aria-hidden="true"></div>
     <div class="wrap">
-      <div class="film-top"><span><i class="gold-dot"></i>AGENT ZERO · 实录</span><span>零号数字生命</span><span>07:53 · 1920 × 1080</span></div>
+      <div class="film-top"><span><i class="gold-dot"></i>AGENT ZERO · 产品实录</span><span>ZERO 0.5.0</span><span>完整版</span></div>
       <div class="film-head">
         <div class="film-mark" aria-hidden="true"><i></i><i></i><i></i><span></span></div>
-        <div class="voice-island film-island"><span class="dot"></span>实录<span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+        <div class="voice-island film-island"><span class="dot"></span>产品实录<span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
         <h2 id="film-h">看它把事做完。</h2>
-        <p class="t-lead">一段 7 分 53 秒的实录：放歌、发邮件、做仿真、操作光学软件，都是它自己动手。</p>
+        <p class="t-lead">一段完整的产品实录：语音控制、邮件发送、镜头设计、光学仿真与专业软件操作，均由 Zero 自主完成。</p>
       </div>
       <div class="film-console" data-film>
         <div class="film-console-bar">
-          <span class="fc-app"><span class="fc-orb"></span><b>Zero</b><em>实录</em></span>
+          <span class="fc-app"><span class="fc-orb"></span><b>Zero</b><em>产品实录</em></span>
           <span class="fc-now"><i></i><span data-film-now>开场</span></span>
           <span class="fc-time"><span data-film-cur>00:00</span> / 07:53</span>
         </div>
         <div class="film-screen">
-          <video id="film-video" playsinline preload="metadata" poster="assets/video/agent-zero-poster.jpg" aria-label="Zero 实录：放歌、发邮件、操作电脑、做光学仿真">
+          <video id="film-video" playsinline preload="metadata" poster="assets/video/agent-zero-poster.jpg" aria-label="Zero 产品实录：语音控制、邮件发送、镜头设计、光学仿真与专业软件操作">
             <source src="assets/video/agent-zero-promo.mp4" type="video/mp4">
           </video>
           <button class="film-play" type="button" data-film-play aria-label="播放实录"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6v14.8L19.4 12z" fill="currentColor"/></svg></button>
         </div>
       </div>
-      <div class="film-chapters" role="group" aria-label="实录分段">
+      <div class="film-chapters" role="group" aria-label="产品实录分段">
         <button type="button" data-t="0">开场<i>0:00</i></button>
-        <button type="button" data-t="5">你好 Zero<i>0:05</i></button>
-        <button type="button" data-t="17.33">放首歌<i>0:17</i></button>
-        <button type="button" data-t="87.37">今天什么日子<i>1:27</i></button>
-        <button type="button" data-t="104.7">发封邮件<i>1:44</i></button>
-        <button type="button" data-t="132.33">设计镜头<i>2:12</i></button>
-        <button type="button" data-t="181.54">做仿真<i>3:01</i></button>
-        <button type="button" data-t="236.29">光学软件<i>3:56</i></button>
+        <button type="button" data-t="5">语音唤醒<i>0:05</i></button>
+        <button type="button" data-t="17.33">音乐播放<i>0:17</i></button>
+        <button type="button" data-t="87.37">信息查询<i>1:27</i></button>
+        <button type="button" data-t="104.7">邮件发送<i>1:44</i></button>
+        <button type="button" data-t="132.33">镜头设计<i>2:12</i></button>
+        <button type="button" data-t="181.54">光学仿真<i>3:01</i></button>
+        <button type="button" data-t="236.29">专业软件<i>3:56</i></button>
         <button type="button" data-t="468.42">片尾<i>7:48</i></button>
       </div>
     </div>
@@ -606,11 +622,11 @@ main > #film { height: auto; }
 
   <section class="section" id="more" style="--h: 1" aria-labelledby="more-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="more-h">动口，也动手。</h2><p class="t-lead">不只是聊两句。它能在你的电脑上，把事做完。</p></div>
+      <div class="section-head"><h2 id="more-h">动口，也动手。</h2><p class="t-lead">不只是对话。它能在电脑上把事做完。</p></div>
       <div class="grid">
-        <article class="card card--row span-4"><h3>替你操作电脑</h3><p>打开网易云音乐，搜到那首歌，点播放，再切成单曲循环。它自己看屏幕，自己动鼠标。</p><div class="panel"><img src="assets/film/control.jpg" width="1200" height="750" loading="lazy" alt="Zero 在网易云音乐里搜到歌曲并切到单曲循环播放"></div></article>
-        <article class="card card--row span-4"><h3>替你写、查、发</h3><p>发邮件、查资料、写文档、整理表格。说清楚要什么，它把活干完再回你。</p><div class="panel"><img src="assets/film/reply.jpg" width="1200" height="750" loading="lazy" alt="屏幕顶部的灵动岛和回复气泡显示邮件已发送到你的 QQ 邮箱"></div></article>
-        <article class="card card--row span-4"><h3>当场做一个界面</h3><p>想看的图表、想点的面板，它按你的需要现场做出来。不满意，接着说，它接着改。</p><div class="panel"><img src="assets/film/panel.jpg" width="1200" height="750" loading="lazy" alt="Zero 现场做出的库克三片式镜头面板，中间是光路图，下面是点列图"></div></article>
+        <article class="card card--row span-4"><h3>替你操作电脑</h3><p>看屏幕、定位控件、点击和输入，每一步做完都会重新核对结果。</p><div class="panel"><div class="z-frag"><div class="z-frag-head"><b>桌面操作</b><span class="sp"></span><span>已核对</span></div><div class="z-trace"><div class="z-trace-row"><i>✓</i><b>看屏幕</b><span>识别窗口与控件</span></div><div class="z-trace-row"><i>✓</i><b>摆窗口</b><span>最大化并切到前台</span></div><div class="z-trace-row"><i>✓</i><b>点击</b><span>按截图位置操作</span></div><div class="z-trace-row"><i>✓</i><b>输入</b><span>文本与快捷键</span></div><div class="z-trace-row"><i>✓</i><b>核对</b><span>重新看屏确认结果</span></div></div></div></div></article>
+        <article class="card card--row span-4"><h3>资料整理与邮件</h3><p>汇总文档、整理表格、起草并发送邮件；发出前先请你确认。</p><div class="panel"><div class="z-frag mail-mock"><div class="z-frag-head"><b>邮件</b><span class="sp"></span><span class="ok">已发送</span></div><div class="mail-row"><span>收件人</span><b>项目组</b></div><div class="mail-row"><span>主题</span><b>本周项目进度</b></div><div class="mail-row"><span>附件</span><b>周报.docx</b></div><div class="mail-body">正文已根据本周记录整理，发出前已确认。</div></div></div></article>
+        <article class="card card--row span-4"><h3>现场生成界面</h3><p>需要的图表和面板即时生成，可以接着改，直到好用。</p><div class="panel"><img src="assets/film/panel.jpg" width="1200" height="750" loading="lazy" alt="Zero 生成的库克三片式镜头分析面板，包含参数表、光路图与点列图"></div></article>
       </div>
     </div>
   </section>
@@ -643,7 +659,7 @@ main > #film { height: auto; }
       <div class="grid">
         <div class="span-5"><div class="section-head"><h2 id="faq-h">常见问题</h2><p class="t-small muted">Windows 10 / 11；模型密钥需自备。</p></div></div>
         <div class="span-6 start-7"><div class="faq">
-          <div class="faq__item"><h3>Zero 能做什么？</h3><p>说句话或打几个字，它就能替你放歌、发邮件、查资料、操作软件，也能做光学设计和仿真。</p></div>
+          <div class="faq__item"><h3>Zero 能做什么？</h3><p>说句话或打几个字，它就能替你操作软件、发邮件、查资料、整理文件，也能做光学设计和仿真。</p></div>
           <div class="faq__item"><h3>第一次打开要设置什么？</h3><p>按提示填一次模型密钥（DeepSeek、OpenAI、Claude、Gemini 等都可以），选好麦克风，就能用。</p></div>
           <div class="faq__item"><h3>还要另装别的软件吗？</h3><p>不用。要用的组件都打包在安装包里，装完就能用。</p></div>
           <div class="faq__item"><h3>需要付费吗？</h3><p>安装包免费。模型密钥用你自己的账号，费用按你选的模型服务商结算。</p></div>
@@ -657,7 +673,7 @@ main > #film { height: auto; }
     <div class="wrap">
       <div class="section-head"><h2 id="download-h">下载 Zero 0.5.0</h2><p class="t-lead">Windows 10 / 11（64 位）· 免费 · 装完就能用。</p></div>
       <div class="download-grid download-grid--one">
-        <article class="download-card"><h3>Zero 安装版</h3><span class="download-file">Zero-Setup-0.5.0.exe · 754 MB</span><p>第一次打开按提示填一次模型密钥，选好麦克风，就能用。想卸载：Windows 设置 → 应用 → Zero。</p><a class="btn btn--primary" href="https://github.com/Alice-P197/Zero/releases/latest/download/Zero-Setup-0.5.0.exe">下载 Zero 安装包</a></article>
+        <article class="download-card"><h3>Zero 安装版</h3><span class="download-file">Zero-Setup-0.5.0.exe · 754 MB</span><p>内置全部技能：办公与邮件、Blender 建模、COMSOL、MATLAB、Zemax、Optiland 等。第一次打开按提示填一次模型密钥，选好麦克风，就能用。</p><a class="btn btn--primary" href="https://github.com/Alice-P197/Zero/releases/latest/download/Zero-Setup-0.5.0.exe">下载 Zero 安装包</a></article>
       </div>
       <div class="download-notes"><span>第一次打开：<b>填模型密钥 → 选麦克风</b></span><span>弹出蓝色提示时点 <b>「更多信息 → 仍要运行」</b></span><span>要用的组件都打包好了，<b>不用另装</b></span><details class="dl-sha"><summary>校验值（SHA-256）</summary><code>89ae45a91f55fe80a412969e36debc9e744539188bd8d537374c5e92bfd238fa</code></details></div>
     </div>
@@ -672,7 +688,7 @@ main > #film { height: auto; }
     </div>
     <div class="closing__links">
       <div class="grid">
-        <div class="span-4 stack-4"><p class="footer__lede">叫一声 Zero，把电脑上的事做完。</p></div>
+        <div class="span-4 stack-4"><p class="footer__lede">Windows 桌面 AI 助手。</p></div>
         <div class="span-2 footer__col"><h3>产品</h3><ul><li><a href="#voice">语音</a></li><li><a href="#film">实录</a></li><li><a href="#more">它能做什么</a></li><li><a href="#optics">光学</a></li></ul></div>
         <div class="span-2 footer__col"><h3>资源</h3><ul><li><a href="https://github.com/Alice-P197/Zero" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://github.com/Alice-P197/Zero/releases/latest" target="_blank" rel="noopener">Release</a></li><li><a href="https://github.com/Alice-P197/Zero#readme" target="_blank" rel="noopener">README</a></li><li><a href="#download">下载</a></li></ul></div>
         <div class="span-4 footer__col"><h3>相关</h3><ul><li><a href="https://alice-p197.github.io/" target="_blank" rel="noopener">导航站</a></li><li><a href="https://alice-p197.github.io/BlueSpirit/" target="_blank" rel="noopener">蓝灵 BlueSpirit</a></li></ul></div>
