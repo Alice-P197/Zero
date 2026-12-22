@@ -3,17 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Zero：Windows 桌面 AI 智能体</title>
-<meta name="description" content="Zero 是 Windows 桌面 AI 智能体：接收语音或文字，调用工具链，生成可操作的液态 UI；内置光学工作台，支持镜头设计与分析，安装包自带运行环境。">
+<title>Zero — 说句话，事就办了。</title>
+<meta name="description" content="Zero 是住在 Windows 电脑里的助手。叫一声「你好 Zero」，放歌、发邮件、查资料、操作软件，说句话就帮你做完。">
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Zero：Windows 桌面 AI 智能体">
-<meta property="og:description" content="桌面 AI 智能体，内置液态 UI 与光学工作台；自带完整运行环境。">
+<meta property="og:title" content="Zero — 说句话，事就办了。">
+<meta property="og:description" content="叫一声「你好 Zero」，它自己看屏幕、动鼠标，把事做完。">
 <meta property="og:image" content="https://alice-p197.github.io/Zero/assets/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://alice-p197.github.io/Zero/">
+<link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="theme-color" content="#070604">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -348,6 +350,132 @@ footer .close__word { font-size: clamp(56px, 9vw, 128px); margin-top: auto; over
 @media (min-width: 1024px) and (min-height: 881px) {
   .hero--centred .hero__lead { max-width: 700px; }
 }
+
+/* ================= 0.5.0 改版：语音优先 · 实录 · 精简 ================= */
+/* hero mini now playing */
+.z-now-card { display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 10px; background: #14110c; border: 1px solid var(--z-line); }
+.z-now-disc { position: relative; flex: none; width: 62px; height: 62px; border-radius: 12px; background: linear-gradient(135deg, #2b1c0c, #0b1a16); border: 1px solid rgb(232 185 106 / .22); display: grid; place-items: center; overflow: hidden; }
+.z-now-disc span { width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle at 40% 32%, #fff3d6, #f2bc68 22%, #c98a2c 52%, #4a2c0d 86%, #1b1005 100%); box-shadow: 0 0 18px rgb(232 185 106 / .45), inset -3px -5px 8px rgb(0 0 0 / .5); }
+.z-now-disc span::after { content: ""; display: block; width: 8px; height: 8px; margin: 13px auto 0; border-radius: 50%; background: radial-gradient(circle, #2a1705, #110902); }
+.z-now-meta { min-width: 0; display: grid; gap: 3px; }
+.z-now-meta b { font-size: 13px; font-weight: 500; color: #f5f1e8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.z-now-meta span { font: 400 10px/1 var(--font-mono); color: #a39c8d; letter-spacing: .04em; }
+.z-now-bar { height: 3px; border-radius: 99px; background: rgb(245 241 232 / .12); overflow: hidden; }
+.z-now-bar i { display: block; width: 46%; height: 100%; background: #e8b96a; }
+.z-mini-metrics span, .z-mini-metrics b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---- 01 voice ---- */
+.voice-grid { margin-top: 32px; align-items: start; }
+.voice-steps { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgb(245 241 232 / .14); }
+.voice-steps li { display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid rgb(245 241 232 / .14); }
+.voice-steps i { font: 500 10px/1 var(--font-mono); color: #e8b96a; font-style: normal; letter-spacing: .08em; }
+.voice-steps b { color: #f5f1e8; font-weight: 500; font-size: 16px; margin-right: 10px; }
+.voice-steps span { color: #a39c8d; font-size: 14px; }
+.voice-also { margin: 22px 0 10px; font: 500 10px/1 var(--font-mono); letter-spacing: .12em; color: #87847d; }
+.chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.chips span { padding: 6px 11px; border-radius: 99px; border: 1px solid rgb(245 241 232 / .14); background: #100e0a; color: #cfc8ba; font-size: 12px; line-height: 1.3; }
+.voice-note { margin: 20px 0 0; font-size: 13px; color: #87847d; }
+.voice-window { background: #0c0b08; }
+.voice-island { display: inline-flex; align-items: center; gap: 8px; height: 26px; padding: 0 11px; border-radius: 99px; background: #14110c; border: 1px solid rgb(232 185 106 / .28); font: 500 10px/1 var(--font-mono); color: #f5f1e8; letter-spacing: .06em; }
+.voice-island .dot { width: 5px; height: 5px; border-radius: 50%; background: #e8b96a; box-shadow: 0 0 8px #e8b96a; }
+.wave { display: inline-flex; align-items: center; gap: 2px; height: 12px; }
+.wave i { width: 2px; height: 100%; border-radius: 1px; background: #e8b96a; transform-origin: center; animation: vwave 1.15s ease-in-out infinite; }
+.wave i:nth-child(1) { animation-delay: -.1s; } .wave i:nth-child(2) { animation-delay: -.5s; }
+.wave i:nth-child(3) { animation-delay: -.25s; } .wave i:nth-child(4) { animation-delay: -.8s; }
+.wave i:nth-child(5) { animation-delay: -.4s; } .wave i:nth-child(6) { animation-delay: -.95s; }
+.wave i:nth-child(7) { animation-delay: -.15s; } .wave i:nth-child(8) { animation-delay: -.7s; }
+.wave i:nth-child(9) { animation-delay: -.35s; }
+@keyframes vwave { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
+.voice-transcript { padding: 6px 20px 16px; }
+.voice-turn { padding: 13px 0; border-bottom: 1px solid rgb(245 241 232 / .08); display: grid; gap: 8px; }
+.voice-turn:last-child { border-bottom: 0; padding-bottom: 4px; }
+.voice-turn .z-msg { max-width: 92%; font-size: 13px; line-height: 1.5; }
+.voice-turn .voice-reply { display: flex; align-items: flex-start; gap: 8px; background: #12100c; border-color: rgb(232 185 106 / .22); color: #ded8cb; max-width: 96%; }
+.voice-orb { flex: none; width: 12px; height: 12px; margin-top: 4px; border-radius: 50%; background: radial-gradient(circle at 40% 32%, #fff3d6, #f2bc68 25%, #c98a2c 55%, #4a2c0d 90%); box-shadow: 0 0 10px rgb(232 185 106 / .45); }
+
+/* ---- 02 film (UI 稿 01 它在场 / 01b 被调出来的工作台) ---- */
+main > #film { height: auto; }
+.film-sec { position: relative; padding: var(--padt) 0 calc(var(--padb) + var(--bar)); overflow: hidden; }
+.film-sec > .wrap { position: relative; z-index: 1; }
+.film-glow { position: absolute; left: 50%; top: 34%; width: min(1120px, 100vw); height: 760px; transform: translate(-50%, -30%); background: radial-gradient(ellipse at 50% 42%, rgb(232 185 106 / .1), rgb(232 185 106 / .03) 34%, transparent 64%); pointer-events: none; }
+.film-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid rgb(245 241 232 / .12); font: 500 10px/1 var(--font-mono); letter-spacing: .18em; color: #87847d; text-transform: uppercase; }
+.film-top span { display: inline-flex; align-items: center; gap: 8px; }
+.film-top .gold-dot { width: 6px; height: 6px; border-radius: 50%; background: #e8b96a; box-shadow: 0 0 10px rgb(232 185 106 / .7); }
+.film-head { position: relative; text-align: center; padding: 112px 0 30px; }
+.film-mark { position: absolute; left: 50%; top: 2px; width: 72px; height: 72px; margin-left: -36px; display: grid; place-items: center; pointer-events: none; }
+.film-mark i { position: absolute; left: 50%; top: 50%; border-radius: 50%; border: 1px solid rgb(245 241 232 / .06); transform: translate(-50%, -50%); }
+.film-mark i:nth-child(1) { width: 150px; height: 150px; }
+.film-mark i:nth-child(2) { width: 208px; height: 208px; border-color: rgb(245 241 232 / .045); }
+.film-mark i:nth-child(3) { width: 266px; height: 266px; border-color: rgb(232 185 106 / .12); }
+.film-mark span { width: 54px; height: 54px; border-radius: 50%; background: radial-gradient(circle at 40% 32%, #fff7e2 0%, #ffd58a 16%, #e9a63c 42%, #a86a1f 68%, #3a2209 90%, #1b1005 100%); box-shadow: inset 0 0 12px rgb(255 225 170 / .35), inset -4px -6px 10px rgb(0 0 0 / .55), 0 0 30px rgb(232 185 106 / .4), 0 0 90px rgb(232 185 106 / .18); position: relative; }
+.film-mark span::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: radial-gradient(circle, #2a1705, #110902); }
+.film-island { margin-bottom: 18px; }
+.film-head h2 { margin: 0; font-size: clamp(38px, 4.2vw, 58px); }
+.film-head .t-lead { margin: 14px auto 0; max-width: 760px; font-size: 18px; color: #a39c8d; text-wrap: balance; }
+.film-console { width: min(1000px, 100%); margin: 0 auto; border-radius: 16px; overflow: hidden; background: #0a0907; border: 1px solid rgb(245 241 232 / .16); box-shadow: 0 40px 90px rgb(0 0 0 / .6), 0 0 0 6px rgb(245 241 232 / .02), 0 0 140px rgb(232 185 106 / .05); }
+.film-console-bar { display: flex; align-items: center; gap: 12px; height: 46px; padding: 0 16px; background: #12100c; border-bottom: 1px solid rgb(245 241 232 / .1); font-size: 12px; }
+.fc-app { display: inline-flex; align-items: center; gap: 8px; color: #f5f1e8; }
+.fc-orb { width: 13px; height: 13px; border-radius: 50%; background: radial-gradient(circle at 40% 32%, #fff3d6, #f2bc68 25%, #c98a2c 55%, #4a2c0d 90%); box-shadow: 0 0 9px rgb(232 185 106 / .5); }
+.fc-app b { font-weight: 500; }
+.fc-app em { font: 500 9.5px/1 var(--font-mono); letter-spacing: .16em; color: #87847d; padding-left: 10px; margin-left: 2px; border-left: 1px solid rgb(245 241 232 / .12); font-style: normal; }
+.fc-now { margin-left: auto; display: inline-flex; align-items: center; gap: 7px; color: #f0c987; font-size: 11.5px; white-space: nowrap; }
+.fc-now i { width: 5px; height: 5px; border-radius: 50%; background: #e8b96a; box-shadow: 0 0 8px #e8b96a; }
+.fc-time { font: 400 10px/1 var(--font-mono); color: #87847d; letter-spacing: .06em; white-space: nowrap; }
+.film-screen { position: relative; aspect-ratio: 16 / 9; background: #050504; }
+.film-screen video { display: block; width: 100%; height: 100%; object-fit: contain; background: #050504; }
+.film-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 84px; height: 84px; padding: 0; border-radius: 50%; border: 1px solid rgb(232 185 106 / .6); background: rgb(7 6 4 / .5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: #f6e3c0; display: grid; place-items: center; cursor: pointer; box-shadow: 0 0 0 10px rgb(232 185 106 / .07), 0 24px 60px rgb(0 0 0 / .55); transition: transform .3s ease, background .2s, opacity .3s; }
+.film-play svg { margin-left: 4px; }
+.film-play:hover { background: rgb(232 185 106 / .2); transform: translate(-50%, -50%) scale(1.05); }
+.film-play:active { transform: translate(-50%, -50%) scale(.97); }
+.film-console.is-started .film-play { opacity: 0; pointer-events: none; }
+.film-chapters { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 4px; margin: 20px auto 0; max-width: 1000px; }
+.film-chapters button { appearance: none; border: 1px solid transparent; background: none; display: inline-flex; align-items: baseline; gap: 6px; padding: 8px 11px; border-radius: 99px; font: 500 11px/1 var(--font-mono); color: #87847d; cursor: pointer; transition: color .2s, background .2s, border-color .2s; }
+.film-chapters button i { font-style: normal; font-size: 10px; color: #6b665c; }
+.film-chapters button:hover { color: #f5f1e8; background: rgb(245 241 232 / .04); }
+.film-chapters button.is-active { color: #e8b96a; background: rgb(232 185 106 / .1); border-color: rgb(232 185 106 / .35); }
+.film-chapters button.is-active i { color: #e8b96a; opacity: .8; }
+
+/* ---- 03 more ---- */
+#more .section-head { margin-bottom: 32px; }
+#more .card { background: #100e0a; border-color: rgb(245 241 232 / .1); }
+#more .card > p { color: #cfc8ba; text-wrap: balance; }
+#more .panel { --p-h: 0; flex: none; min-height: 0; aspect-ratio: 16 / 10; margin-top: 24px; margin-bottom: 0; padding: 0; border-radius: 12px; overflow: hidden; border: 1px solid rgb(245 241 232 / .1); background: #0c0b08; }
+#more .panel::before, #more .panel::after { display: none; }
+#more .panel img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+#more .card:hover .panel img { transform: scale(1.025); }
+
+/* ---- optics copy tweak ---- */
+#optics .optics-copy p:last-child { margin-bottom: 0; }
+
+/* ---- download 0.5.0 ---- */
+.download-grid--one { grid-template-columns: minmax(0, 560px); }
+#download .download-card p { text-wrap: pretty; }
+.dl-sha { flex-basis: 100%; margin-top: 2px; }
+.dl-sha summary { cursor: pointer; display: inline-block; font: 500 10px/1.5 var(--font-mono); letter-spacing: .1em; color: #87847d; }
+.dl-sha summary:hover { color: #cfc8ba; }
+.dl-sha code { display: block; margin-top: 8px; font: 400 10px/1.7 var(--font-mono); color: #a39c8d; word-break: break-all; letter-spacing: .03em; }
+.download-notes details { width: 100%; }
+
+@media (max-width: 1023px) {
+  .voice-grid { margin-top: 24px; }
+  .voice-copy { margin-bottom: 8px; }
+}
+@media (max-width: 639px) {
+  .voice-transcript { padding: 4px 14px 12px; }
+  .voice-turn .z-msg { max-width: 100%; }
+  .film-head { padding: 96px 0 24px; }
+  .film-mark { transform: scale(.82); top: -4px; }
+  .film-top span:nth-child(2) { display: none; }
+  .film-console-bar { padding: 0 12px; gap: 10px; }
+  .film-play { width: 64px; height: 64px; }
+  .film-chapters { gap: 4px 2px; margin-top: 16px; }
+  .film-chapters button { padding: 8px 9px; font-size: 10px; }
+  .chips span { font-size: 11px; padding: 5px 10px; }
+  #more .panel { margin-top: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wave i { animation: none; transform: scaleY(.6); }
+}
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
@@ -358,10 +486,10 @@ footer .close__word { font-size: clamp(56px, 9vw, 128px); margin-top: auto; over
     <a class="skip-link" href="#top">跳到正文</a>
     <a class="nav__logo" href="#top">Zero</a>
     <nav class="nav__links" aria-label="主导航">
-      <div class="nav__item"><a class="nav__link" href="#product">产品</a></div>
-      <div class="nav__item"><a class="nav__link" href="#liquid">液态 UI</a></div>
+      <div class="nav__item"><a class="nav__link" href="#voice">语音</a></div>
+      <div class="nav__item"><a class="nav__link" href="#film">实录</a></div>
+      <div class="nav__item"><a class="nav__link" href="#more">它能做什么</a></div>
       <div class="nav__item"><a class="nav__link" href="#optics">光学</a></div>
-      <div class="nav__item"><a class="nav__link" href="#demos">演示</a></div>
       <div class="nav__item"><a class="nav__link" href="#download">下载</a></div>
     </nav>
     <div class="nav__actions"><a class="btn btn--primary" href="#download">下载 Zero</a></div>
@@ -373,24 +501,28 @@ footer .close__word { font-size: clamp(56px, 9vw, 128px); margin-top: auto; over
   <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text">
       <div class="hero__c">
-        <p class="pill">Zero 0.2.1 <span class="muted">Windows 10/11 · 1000+ 镜头库</span></p>
-        <h1 id="hero-h">Zero：Windows 桌面 AI 智能体</h1>
-        <p class="hero__lead">Zero 接收语音或文字，调用浏览器、终端、文件与光学工具，把结果组织成可继续操作的液态 UI；安装包自带完整运行环境。</p>
-        <div class="btn-row"><a class="btn btn--primary" href="https://github.com/Alice-P197/Zero/releases/latest/download/Zero-Setup-0.2.1.exe">下载 Zero</a><a class="btn btn--secondary" href="https://github.com/Alice-P197/Zero/releases/latest/download/Zero-Portable-0.2.1.exe">下载便携版</a></div>
+        <p class="pill">Zero 0.5.0 <span class="muted">Windows 10 / 11 · 免费</span></p>
+        <h1 id="hero-h">说句话，事就办了。</h1>
+        <p class="hero__lead">叫一声「你好 Zero」，它自己看屏幕、动鼠标，把事做完。</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#download">下载 Zero</a><a class="btn btn--secondary" href="#film">看实录 · 07:53</a></div>
       </div>
-      <div class="hero__window" data-fx="gradient-mesh" data-fx-seed="19" data-fx-params='{"speed":0.035,"lines":0,"warp":0.55,"relief":0.38,"softness":0.72,"calmX":0.5,"calmY":0.5}' data-fx-palette='{"bg":"#0b0a08","surface":"#14110c","ink":"#f5f1e8","muted":"#87847d","accent":"#e8b96a"}' role="img" aria-label="Zero 正在打开 Cooke 三片式镜头，并生成带 MTF 图的可操作面板">
+      <div class="hero__window" data-fx="gradient-mesh" data-fx-seed="19" data-fx-params='{"speed":0.035,"lines":0,"warp":0.55,"relief":0.38,"softness":0.72,"calmX":0.5,"calmY":0.5}' data-fx-palette='{"bg":"#0b0a08","surface":"#14110c","ink":"#f5f1e8","muted":"#87847d","accent":"#e8b96a"}' role="img" aria-label="Zero 收到语音指令，打开网易云音乐播放 The End of the World 并切换为单曲循环">
         <div class="ly-piece z-window" aria-hidden="true">
-          <div class="z-bar"><span class="z-dots"><i></i><i></i><i></i></span><b>Zero</b><span class="mono">/ desktop</span><span class="sp"></span><span class="mono">本地会话 · 已隔离</span></div>
+          <div class="z-bar"><span class="z-dots"><i></i><i></i><i></i></span><b>Zero</b><span class="mono">/ 语音</span><span class="sp"></span><span class="mono">正在回答</span></div>
           <div class="z-hero-grid" aria-hidden="true">
             <div class="z-chat">
-              <div class="z-msg me">打开 Cooke 三片式，给我 MTF 和点列图，做成能缩放的面板。</div>
-              <div class="z-tool"><span><b>optics.library.open</b> Cooke Triplet <em>128 ms</em></span><span><b>optics.analysis</b> MTF · Spot <em>1.4 s</em></span><span><b>ui.patch</b> add figure × 2 <em>36 ms</em></span></div>
-              <div class="z-msg z-answer">已打开。EFL 50.0 mm，F/5.0。面板支持滚轮缩放、拖动与逐点读数。</div>
+              <div class="z-msg me">打开网易云音乐，播放 Sienna Spiro 的 The End of the World，单曲循环。</div>
+              <div class="z-tool"><span><b>看屏幕</b> 找到网易云音乐 <em>0.3 s</em></span><span><b>搜歌</b> The End of the World <em>1.1 s</em></span><span><b>点播放</b> 切到单曲循环 <em>0.8 s</em></span></div>
+              <div class="z-msg z-answer">放好了。正在单曲循环播放 The End of the World — SIENNA SPIRO。</div>
             </div>
-            <div class="z-mini">
-              <div class="z-mini-head"><b>Cooke Triplet</b><span>像质</span><span class="z-live">LIVE</span></div>
-              <canvas class="z-mini-canvas" data-optics-mini aria-label="Cooke 三片式镜头布局"></canvas>
-              <div class="z-mini-metrics"><span>EFL<b>50.0 mm</b></span><span>F/#<b>5.0</b></span><span>RMS<b>3.16 µm</b></span></div>
+            <div class="z-mini z-now">
+              <div class="z-mini-head"><b>正在播放</b><span>网易云音乐</span><span class="z-live">● 单曲循环</span></div>
+              <div class="z-now-card">
+                <div class="z-now-disc"><span></span></div>
+                <div class="z-now-meta"><b>The End of the World</b><span>SIENNA SPIRO</span></div>
+              </div>
+              <div class="z-now-bar"><i></i></div>
+              <div class="z-mini-metrics"><span>歌手<b>SIENNA SPIRO</b></span><span>模式<b>单曲循环</b></span><span>窗口<b>自动打开</b></span></div>
             </div>
           </div>
         </div>
@@ -398,112 +530,98 @@ footer .close__word { font-size: clamp(56px, 9vw, 128px); margin-top: auto; over
     </div></div>
   </section>
 
-  <section class="section" id="product" aria-labelledby="product-h">
+  <section class="section" id="voice" style="--h: 1" aria-labelledby="voice-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="product-h">从任务到工作台</h2><p class="t-lead">会话、文件、图表与控件放在同一块液态 UI；修改只打补丁，状态保留。</p></div>
-      <div class="z-window z-app" data-visual role="img" aria-label="Zero 的会话列表与液态 UI 素材浏览工作台">
-        <div class="z-rail" aria-hidden="true">
-          <div class="z-rail-top"><b>会话</b><span class="sp"></span><span>4</span></div>
-          <div class="z-session on"><i>01</i><b>素材浏览与剪辑</b><time>12:48</time><span>正在编辑 3 段演示素材</span></div>
-          <div class="z-session"><i>02</i><b>Cooke 三片式像质</b><time>11:26</time><span>MTF、点列图、公差</span></div>
-          <div class="z-session"><i>03</i><b>光学斯格明子</b><time>10:03</time><span>斯托克斯矢量 · 拓扑荷</span></div>
-          <div class="z-session"><i>04</i><b>桌面整理</b><time>昨天</time><span>归档 16 个文件</span></div>
+      <div class="section-head"><h2 id="voice-h">开口就行。</h2><p class="t-lead">不用打字，也不用翻菜单。叫一声「你好 Zero」，把要做的事说出来就行。</p></div>
+      <div class="grid voice-grid">
+        <div class="span-5 voice-copy">
+          <ol class="voice-steps">
+            <li><i>01</i><div><b>叫一声</b><span>「你好 Zero」</span></div></li>
+            <li><i>02</i><div><b>说要做什么</b><span>一句话就够</span></div></li>
+            <li><i>03</i><div><b>它去做</b><span>做完告诉你</span></div></li>
+          </ol>
+          <p class="voice-also">它也听得懂</p>
+          <div class="chips"><span>下一首</span><span>停止播放</span><span>把音量调到 40%</span><span>把鼠标移到屏幕中间</span><span>打开设置</span><span>打开记事本</span><span>收起光球</span><span>上网查一下</span></div>
+          <p class="voice-note">不想开口的时候，打字也一样。</p>
         </div>
-        <div class="z-work" aria-hidden="true">
-          <div class="z-work-bar"><b>素材浏览与剪辑</b><span class="mono">liquid://video-browser</span><span class="sp"></span><span class="z-chip accent">单页快应用</span><span class="z-chip">3 个镜头</span></div>
-          <div class="z-work-body">
-            <div class="z-canvas-wrap">
-              <div class="z-videoapp" data-video-app>
-                <div class="z-videoapp-bar"><b>本地素材</b><span>3 个片段</span><span class="sp"></span><span>预览</span></div>
-                <div class="z-videoapp-body">
-                  <div class="z-clip-list">
-                    <button class="z-clip" type="button" data-src="assets/media/skyrmion-loop.mov" data-poster="assets/media/skyrmion-frame.jpg" aria-pressed="true"><img class="z-clip-thumb" src="assets/media/skyrmion-frame.jpg" alt=""><span><b>skyrmion-loop.mov</b><span>00:08</span></span></button>
-                    <button class="z-clip" type="button" data-src="assets/media/vector-loop.mov" data-poster="assets/media/vector-frame.jpg" aria-pressed="false"><img class="z-clip-thumb" src="assets/media/vector-frame.jpg" alt=""><span><b>vector-loop.mov</b><span>00:08</span></span></button>
-                    <button class="z-clip" type="button" data-src="assets/media/film-loop.mov" data-poster="assets/media/film-frame.jpg" aria-pressed="false"><img class="z-clip-thumb" src="assets/media/film-frame.jpg" alt=""><span><b>film-loop.mov</b><span>00:08</span></span></button>
-                  </div>
-                  <div class="z-preview">
-                    <div class="z-screen" data-screen>
-                      <video class="z-screen-video" data-video muted loop playsinline autoplay preload="metadata" poster="assets/media/skyrmion-frame.jpg" src="assets/media/skyrmion-loop.mov"></video>
-                      <span class="z-screen-badge">PLAYING</span><span class="z-screen-label" data-screen-label>skyrmion-loop.mov</span>
-                    </div>
-                    <div class="z-transport"><button class="z-play" type="button" aria-label="暂停" data-play>❚❚</button><span class="z-timeline"><i data-timeline style="--w:0%"></i></span><span data-time>00:00 / 00:08</span></div>
-                  </div>
-                </div>
+        <div class="span-7">
+          <div class="z-window voice-window">
+            <div class="z-bar"><span class="z-dots"><i></i><i></i><i></i></span><b>Zero</b><span class="mono">/ 语音</span><span class="sp"></span><span class="voice-island"><span class="dot"></span>正在听<span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span></div>
+            <div class="voice-transcript">
+              <div class="voice-turn">
+                <div class="z-msg me">「你好 Zero，放首《The End of the World》，单曲循环。」</div>
+                <div class="z-msg voice-reply"><span class="voice-orb"></span><span>放好了。正在单曲循环播放 The End of the World — SIENNA SPIRO。</span></div>
               </div>
+              <div class="voice-turn">
+                <div class="z-msg me">「今天是什么日子？」</div>
+                <div class="z-msg voice-reply"><span class="voice-orb"></span><span>今天是冬至。过了今天，白昼就一天天长起来了；北方吃饺子，南方吃汤圆。</span></div>
               </div>
-            </div>
-            <div class="z-inspector">
-              <h4>工具链</h4>
-              <div class="z-tool-stack"><span><b>files.list</b><em>done</em></span><span><b>video.inspect</b><em>done</em></span><span><b>ui.app</b><em>ready</em></span></div>
-              <h4>会话状态</h4>
-              <div class="z-kv"><span>工作目录 <b>session-01</b></span><span>产物 <b>3 个片段</b></span><span>上下文 <b>12.4k</b></span><span>权限 <b>已确认</b></span></div>
+              <div class="voice-turn">
+                <div class="z-msg me">「用 163 邮箱给我发封邮件，主题冬至快乐，署名 Zero。」</div>
+                <div class="z-msg voice-reply"><span class="voice-orb"></span><span>邮件已发送到你的 QQ 邮箱：主题冬至快乐，正文是冬至快乐，记得吃饺子，署名 Zero。</span></div>
+              </div>
             </div>
           </div>
         </div>
       </div>
+    </div>
   </section>
 
-  <section class="section" id="capabilities" style="--h: 2; --hm: 2" aria-labelledby="capabilities-h">
-    <img class="section-orb" src="assets/orb.jpg" alt="" aria-hidden="true">
+  <section class="film-sec" id="film" aria-labelledby="film-h">
+    <div class="film-glow" aria-hidden="true"></div>
     <div class="wrap">
-      <div class="section-head"><h2 id="capabilities-h">工具链连续执行 <span class="muted">搜索、打开、执行、归档在同一会话完成。</span></h2></div>
+      <div class="film-top"><span><i class="gold-dot"></i>AGENT ZERO · 实录</span><span>零号数字生命</span><span>07:53 · 1920 × 1080</span></div>
+      <div class="film-head">
+        <div class="film-mark" aria-hidden="true"><i></i><i></i><i></i><span></span></div>
+        <div class="voice-island film-island"><span class="dot"></span>实录<span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+        <h2 id="film-h">看它把事做完。</h2>
+        <p class="t-lead">一段 7 分 53 秒的实录：放歌、发邮件、做仿真、操作光学软件，都是它自己动手。</p>
+      </div>
+      <div class="film-console" data-film>
+        <div class="film-console-bar">
+          <span class="fc-app"><span class="fc-orb"></span><b>Zero</b><em>实录</em></span>
+          <span class="fc-now"><i></i><span data-film-now>开场</span></span>
+          <span class="fc-time"><span data-film-cur>00:00</span> / 07:53</span>
+        </div>
+        <div class="film-screen">
+          <video id="film-video" playsinline preload="metadata" poster="assets/video/agent-zero-poster.jpg" aria-label="Zero 实录：放歌、发邮件、操作电脑、做光学仿真">
+            <source src="assets/video/agent-zero-promo.mp4" type="video/mp4">
+          </video>
+          <button class="film-play" type="button" data-film-play aria-label="播放实录"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6v14.8L19.4 12z" fill="currentColor"/></svg></button>
+        </div>
+      </div>
+      <div class="film-chapters" role="group" aria-label="实录分段">
+        <button type="button" data-t="0">开场<i>0:00</i></button>
+        <button type="button" data-t="5">你好 Zero<i>0:05</i></button>
+        <button type="button" data-t="17.33">放首歌<i>0:17</i></button>
+        <button type="button" data-t="87.37">今天什么日子<i>1:27</i></button>
+        <button type="button" data-t="104.7">发封邮件<i>1:44</i></button>
+        <button type="button" data-t="132.33">设计镜头<i>2:12</i></button>
+        <button type="button" data-t="181.54">做仿真<i>3:01</i></button>
+        <button type="button" data-t="236.29">光学软件<i>3:56</i></button>
+        <button type="button" data-t="468.42">片尾<i>7:48</i></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="more" style="--h: 1" aria-labelledby="more-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="more-h">动口，也动手。</h2><p class="t-lead">不只是聊两句。它能在你的电脑上，把事做完。</p></div>
       <div class="grid">
-        <article class="card card--row span-8"><h3>长工具链连续执行</h3><p>浏览器、终端、文件与代码工具连续调用；中途可停、可批准、可继续。</p>
-          <div class="panel" data-visual><div class="z-frag"><div class="z-frag-head"><b>tool trace</b><span class="sp"></span><span>session-01</span></div><div class="z-trace">
-            <div class="z-trace-row"><i>✓</i><b>web.search</b><span>检索 6 个来源</span><time>1.2s</time></div>
-            <div class="z-trace-row"><i>✓</i><b>web.fetch</b><span>读取正文与发布日期</span><time>840ms</time></div>
-            <div class="z-trace-row"><i>✓</i><b>files.list</b><span>定位 12 个候选文件</span><time>12ms</time></div>
-            <div class="z-trace-row"><i>✓</i><b>shell.powershell</b><span>整理到任务目录</span><time>655ms</time></div>
-            <div class="z-trace-row"><i>✓</i><b>files.write</b><span>生成 3 张图表与报告</span><time>220ms</time></div>
-            <div class="z-trace-row"><i>✓</i><b>ui.state</b><span>登记可操作面板</span><time>18ms</time></div>
-            <div class="z-trace-row"><i>✓</i><b>deliver</b><span>报告、数据、图一起交付</span><time>done</time></div>
-          </div></div></div>
-        </article>
-        <article class="card card--row span-4"><h3>桌面应用操作</h3><p>聚焦窗口、点击控件、输入文字，按屏幕坐标执行。</p>
-          <div class="panel" data-visual><div class="z-frag"><div class="z-frag-head"><b>computer.use</b><span class="sp"></span><span>窗口已聚焦</span></div><div class="z-desktop"><div class="z-desktop-window"><div class="bar"></div><div class="row"></div><div class="row"></div><div class="row"></div></div><div class="z-cursor"></div><div class="z-click-ring"></div></div></div></div>
-        </article>
-        <article class="card card--row span-4"><h3>会话与产物隔离</h3><p>每个会话独立目录，文件、图片与报告按任务归档。</p>
-          <div class="panel" data-visual><div class="z-frag"><div class="z-frag-head"><b>session / artifacts</b><span class="sp"></span><span>隔离</span></div><div class="z-files">
-            <div class="z-file"><i>PNG</i><b>layout-cooke.png</b><span>214 KB</span></div>
-            <div class="z-file"><i>CSV</i><b>mtf-series.csv</b><span>18 KB</span></div>
-            <div class="z-file"><i>MD</i><b>report.md</b><span>12 KB</span></div>
-            <div class="z-file"><i>ZMX</i><b>cooke_export.zmx</b><span>2 KB</span></div>
-            <div class="z-file"><i>PNG</i><b>spot-diagram.png</b><span>96 KB</span></div>
-          </div></div></div>
-        </article>
-        <article class="card card--row span-4"><h3>资料入库与检索</h3><p>导入文档与 PDF，按标题切块；检索结果带来源。</p>
-          <div class="panel" data-visual><div class="z-frag"><div class="z-frag-head"><b>knowledge.search</b><span class="sp"></span><span>RAG</span></div><div class="z-search"><div class="z-searchbox">衍射 效率 设计</div><div class="z-hit"><b>DOE 设计流程</b><span>相位掩膜与传播算法，<em>来源：knowledge/doe</em></span></div><div class="z-hit"><b>双缝干涉</b><span>缝距、屏距与条纹间距的关系，<em>来源：optics-lab</em></span></div></div></div></div>
-        </article>
-        <article class="card card--row span-4"><h3>技能与 MCP</h3><p>安装技能、接入 MCP 服务，扩展工具链。</p>
-          <div class="panel" data-visual><div class="z-frag"><div class="z-frag-head"><b>skills / mcp</b><span class="sp"></span><span>6 已启用</span></div><div class="z-skills">
-            <div class="z-skill"><span class="dot"></span><b>optics.analysis</b><span>ON</span></div>
-            <div class="z-skill"><span class="dot"></span><b>liquid-ui-kit</b><span>ON</span></div>
-            <div class="z-skill"><span class="dot"></span><b>browser-use</b><span>ON</span></div>
-            <div class="z-skill"><span class="dot"></span><b>zemax.workflow</b><span>ON</span></div>
-            <div class="z-skill"><span class="dot"></span><b>custom-skill</b><span>+ 安装</span></div>
-          </div></div></div>
-        </article>
-        </div>
-      <div class="z-pipe-band" data-visual role="img" aria-label="一条会话中的任务链：输入、规划、执行、校验、交付">
-        <div class="z-pipe">
-          <div class="z-pipe-step"><i>01</i><b>输入</b><span>文字、文件或截图</span></div>
-          <div class="z-pipe-step"><i>02</i><b>规划</b><span>拆成可执行步骤</span></div>
-          <div class="z-pipe-step"><i>03</i><b>执行</b><span>浏览器、终端、代码、光学</span></div>
-          <div class="z-pipe-step"><i>04</i><b>校验</b><span>读回结果，继续修正</span></div>
-          <div class="z-pipe-step"><i>05</i><b>交付</b><span>界面、报告、ZMX、PNG</span></div>
-        </div>
-        <div class="z-pipe-meta"><span>session-01</span><span>tools 14</span><span>artifacts 6</span><span>context 28.4k</span></div>
+        <article class="card card--row span-4"><h3>替你操作电脑</h3><p>打开网易云音乐，搜到那首歌，点播放，再切成单曲循环。它自己看屏幕，自己动鼠标。</p><div class="panel"><img src="assets/film/control.jpg" width="1200" height="750" loading="lazy" alt="Zero 在网易云音乐里搜到歌曲并切到单曲循环播放"></div></article>
+        <article class="card card--row span-4"><h3>替你写、查、发</h3><p>发邮件、查资料、写文档、整理表格。说清楚要什么，它把活干完再回你。</p><div class="panel"><img src="assets/film/reply.jpg" width="1200" height="750" loading="lazy" alt="屏幕顶部的灵动岛和回复气泡显示邮件已发送到你的 QQ 邮箱"></div></article>
+        <article class="card card--row span-4"><h3>当场做一个界面</h3><p>想看的图表、想点的面板，它按你的需要现场做出来。不满意，接着说，它接着改。</p><div class="panel"><img src="assets/film/panel.jpg" width="1200" height="750" loading="lazy" alt="Zero 现场做出的库克三片式镜头面板，中间是光路图，下面是点列图"></div></article>
       </div>
     </div>
   </section>
 
   <section class="section" id="optics" aria-labelledby="optics-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="optics-h">光学设计工作台</h2></div>
+      <div class="section-head"><h2 id="optics-h">也懂光学。</h2></div>
       <div class="grid optics-grid">
-        <div class="span-5 optics-copy"><p>从镜头到结构光：追迹、优化、公差与镀膜；偏振与矢量光场实时可视化。</p>
-          <div class="optics-facts"><span>镜头库 <b>1000+</b></span><span>分析 <b>51 项</b></span><span>二维 / 三维 <b>实时</b></span><span>光学模组 <b>可拓展</b></span></div>
-          <p class="optics-demo-link"><a class="link" href="#lens-demo">看镜头设计演示</a></p>
+        <div class="span-5 optics-copy"><p>镜头、仿真、光路——这些在你的工作里，它也能搭把手。</p>
+          <div class="optics-facts"><span>镜头库 <b>1000+</b></span><span>像质分析 <b>51 项</b></span><span>二维 / 三维 <b>实时</b></span><span>光学模组 <b>可拓展</b></span></div>
+          <p>Zemax、Optiland、MATLAB、COMSOL 这些软件，它也能自己打开、自己操作。</p>
         </div>
         <div class="span-6 start-7"><div class="optics-board">
           <div class="optics-board-bar"><b>Cooke Triplet</b><span class="mono">1000+ 镜头库 · 实时追迹</span><span class="sp"></span><span class="z-chip accent">实时数据</span></div>
@@ -520,69 +638,15 @@ footer .close__word { font-size: clamp(56px, 9vw, 128px); margin-top: auto; over
     </div>
   </section>
 
-  <section class="section" id="lens-demo" aria-labelledby="lens-demo-h">
-    <div class="wrap">
-      <div class="section-head"><h2 id="lens-demo-h">光学设计演示</h2><p class="t-lead">双高斯 50mm：1000+ 镜头库、处方表、二维与 3D 布局。</p></div>
-      <div class="grid">
-        <div class="span-4">
-          <p class="demo-title">双高斯 50mm · 05:35</p>
-          <p class="demo-topics">1000+ 镜头库 · 可拓展光学模组 · 二维 / 三维布局</p>
-          <p class="lens-note">检索、处方、二维追迹与 3D 检查在同一会话完成。</p>
-          <p style="margin:18px 0 0"><a class="link" href="assets/video/Zero-Lens-Design.mp4?v=535" download>下载镜头设计演示视频</a></p>
-        </div>
-        <div class="span-8"><div class="demo-film demo-film--fit"><video controls preload="none" playsinline poster="assets/video/zero-lens-poster.jpg" src="assets/video/Zero-Lens-Design.mp4?v=535" aria-label="Zero 双高斯 50mm 光学设计演示"></video></div></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="liquid" aria-labelledby="liquid-h">
-    <div class="wrap">
-      <div class="grid">
-        <div class="span-5">
-          <div class="section-head"><h2 id="liquid-h">液态 UI</h2><p class="t-lead">支持任意 HTML、CSS 与 JavaScript 控件；同一界面可多轮修改，状态保留。</p><a class="link" href="#demos">看两段演示</a></div>
-        </div>
-        <div class="span-6 start-7"><div class="z-videoapp" data-video-app-two data-visual role="img" aria-label="液态 UI 构建的视频浏览与剪辑单页应用">
-          <div class="z-videoapp-bar"><b>video-studio</b><span>liquid app</span><span class="sp"></span><span>自定义布局</span></div>
-          <div class="z-videoapp-body">
-            <div class="z-clip-list">
-              <button class="z-clip" type="button" data-src="assets/media/skyrmion-loop.mov" data-poster="assets/media/skyrmion-frame.jpg" aria-pressed="true"><img class="z-clip-thumb" src="assets/media/skyrmion-frame.jpg" alt=""><span><b>skyrmion-loop.mov</b><span>00:08</span></span></button>
-              <button class="z-clip" type="button" data-src="assets/media/vector-loop.mov" data-poster="assets/media/vector-frame.jpg" aria-pressed="false"><img class="z-clip-thumb" src="assets/media/vector-frame.jpg" alt=""><span><b>vector-loop.mov</b><span>00:08</span></span></button>
-              <button class="z-clip" type="button" data-src="assets/media/film-loop.mov" data-poster="assets/media/film-frame.jpg" aria-pressed="false"><img class="z-clip-thumb" src="assets/media/film-frame.jpg" alt=""><span><b>film-loop.mov</b><span>00:08</span></span></button>
-            </div>
-            <div class="z-preview">
-              <div class="z-screen" data-screen>
-                <video class="z-screen-video" data-video muted loop playsinline autoplay preload="metadata" poster="assets/media/skyrmion-frame.jpg" src="assets/media/skyrmion-loop.mov"></video>
-                <span class="z-screen-badge">PLAYING</span><span class="z-screen-label" data-screen-label>skyrmion-loop.mov</span>
-              </div>
-              <div class="z-transport"><button class="z-play" type="button" aria-label="暂停" data-play>❚❚</button><span class="z-timeline"><i data-timeline style="--w:0%"></i></span><span data-time>00:00 / 00:08</span></div>
-            </div>
-          </div>
-        </div></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section g2 g2m" id="demos" style="--hm: 2" aria-labelledby="demos-h">
-    <div class="wrap">
-      <div class="demo-group">
-        <div class="section-head"><h2 id="demos-h">演示</h2><p class="t-lead">10 分钟实机演示：光学斯格明子、矢量光束、本地影院与 MKV 直放；另附概念演示。</p></div>
-        <div class="demo-film"><p class="demo-title">Zero 产品演示 · 10:00</p><p class="demo-topics">光学斯格明子 · 矢量光束 · 本地影院 · MKV 直放</p><video controls preload="none" playsinline poster="assets/video/zero-demo10-poster.jpg" src="assets/video/Zero-Demo-10min.mp4" aria-label="Zero 10 分钟完整产品演示"></video><p class="demo-topics" style="margin:10px 0 0"><a class="link" href="assets/video/Zero-Demo-10min.mp4" download>下载 10 分钟演示视频</a></p></div>
-      </div>
-      <div class="demo-group">
-        <div class="demo-film demo-film--concept"><p class="demo-title">BlueSpirit × Zero 概念演示 · 05:00</p><p class="demo-topics">镜头设计 · 分析窗口 · DOE · 桌面操作</p><video controls preload="none" playsinline poster="assets/video/zero-concept-poster.jpg" src="assets/video/Zero-Concept-Demo.mp4" aria-label="BlueSpirit 与 Zero 概念演示视频"></video></div>
-      </div>
-    </div>
-  </section>
-
   <section class="section" id="faq" style="--hm: 1" aria-labelledby="faq-h">
     <div class="wrap">
       <div class="grid">
-        <div class="span-5"><div class="section-head"><h2 id="faq-h">常见问题</h2><p class="t-small muted">Windows 10/11；模型 Key 需自备。</p></div></div>
+        <div class="span-5"><div class="section-head"><h2 id="faq-h">常见问题</h2><p class="t-small muted">Windows 10 / 11；模型密钥需自备。</p></div></div>
         <div class="span-6 start-7"><div class="faq">
-          <div class="faq__item"><h3>Zero 支持哪些 Windows 版本？</h3><p>Windows 10/11 64 位。安装版与便携版均自带运行环境。</p></div>
-          <div class="faq__item"><h3>需要自备模型 API Key 吗？</h3><p>需要。支持 DeepSeek、OpenAI、Anthropic、Gemini 与 Ollama；Key 经 Windows DPAPI 加密保存在本机。</p></div>
-          <div class="faq__item"><h3>安装后还要装 Python 或 Optiland 吗？</h3><p>不用。包内含 Python 3.12、NumPy、SciPy、Matplotlib、Optiland 0.6.1、VTK 与 PowerShell 7。MATLAB 需本机安装，可选调用。</p></div>
-          <div class="faq__item"><h3>镜头库有多大？</h3><p>随包 1000+ 镜头库，覆盖成像、广角、反射、目视、变焦、红外等类别；可拓展自定义镜头与光学模组。</p></div>
+          <div class="faq__item"><h3>Zero 能做什么？</h3><p>说句话或打几个字，它就能替你放歌、发邮件、查资料、操作软件，也能做光学设计和仿真。</p></div>
+          <div class="faq__item"><h3>第一次打开要设置什么？</h3><p>按提示填一次模型密钥（DeepSeek、OpenAI、Claude、Gemini 等都可以），选好麦克风，就能用。</p></div>
+          <div class="faq__item"><h3>还要另装别的软件吗？</h3><p>不用。要用的组件都打包在安装包里，装完就能用。</p></div>
+          <div class="faq__item"><h3>需要付费吗？</h3><p>安装包免费。模型密钥用你自己的账号，费用按你选的模型服务商结算。</p></div>
         </div></div>
       </div>
     </div>
@@ -591,20 +655,11 @@ footer .close__word { font-size: clamp(56px, 9vw, 128px); margin-top: auto; over
   <section class="section" id="download" style="--hm: 1" aria-labelledby="download-h">
     <img class="section-orb section-orb--download" src="assets/orb.jpg" alt="" aria-hidden="true">
     <div class="wrap">
-      <div class="section-head"><h2 id="download-h">下载 Zero 0.2.1</h2><p class="t-lead">Windows 10/11 x64，自带运行环境。推荐安装版；不想安装就选便携版。</p></div>
-      <div class="download-grid">
-        <article class="download-card"><h3>Zero 安装版 · 推荐</h3><span class="download-file">Zero-Setup-0.2.1.exe · 712 MB</span><p>品牌化欢迎页与首次启动引导：填写模型 Key、选择麦克风，然后直接开始。可从 Windows 设置卸载。</p><a class="btn btn--primary" href="https://github.com/Alice-P197/Zero/releases/latest/download/Zero-Setup-0.2.1.exe">下载安装版</a></article>
-        <article class="download-card"><h3>Zero 便携版 · 单个 exe</h3><span class="download-file">Zero-Portable-0.2.1.exe · 711 MB</span><p>双击运行，不写安装目录。首次启动会解压运行文件，约 1–3 分钟并显示启动画面；请不要重复双击。</p><a class="btn btn--secondary" href="https://github.com/Alice-P197/Zero/releases/latest/download/Zero-Portable-0.2.1.exe">下载便携 exe</a></article>
+      <div class="section-head"><h2 id="download-h">下载 Zero 0.5.0</h2><p class="t-lead">Windows 10 / 11（64 位）· 免费 · 装完就能用。</p></div>
+      <div class="download-grid download-grid--one">
+        <article class="download-card"><h3>Zero 安装版</h3><span class="download-file">Zero-Setup-0.5.0.exe · 754 MB</span><p>第一次打开按提示填一次模型密钥，选好麦克风，就能用。想卸载：Windows 设置 → 应用 → Zero。</p><a class="btn btn--primary" href="https://github.com/Alice-P197/Zero/releases/latest/download/Zero-Setup-0.5.0.exe">下载 Zero 安装包</a></article>
       </div>
-      <div class="download-notes"><span>内置 <b>Python 3.12 · Optiland 0.6.1 · VTK 9.6 · PowerShell 7.7</b></span><span>首次启动：填 API Key → 选麦克风 → 可选声纹</span><span>SmartScreen 提示时点「更多信息 → 仍要运行」</span><a class="link" href="https://github.com/Alice-P197/Zero/releases/latest/download/SHA256SUMS.txt">查看 SHA256 校验</a></div>
-      <div class="runtime-strip" data-visual role="img" aria-label="Zero 内置运行时：Python、Optiland、VTK、PowerShell 与 Electron Node">
-        <div class="runtime-head"><b>runtime.lock</b><span>随安装包分发</span></div>
-        <div class="runtime-row"><span>python</span><b>3.12.16</b><span>embeddable</span></div>
-        <div class="runtime-row"><span>optiland</span><b>0.6.1</b><span>numpy · scipy · matplotlib</span></div>
-        <div class="runtime-row"><span>vtk</span><b>9.6.0</b><span>三维布局</span></div>
-        <div class="runtime-row"><span>pwsh</span><b>7.7.1</b><span>+ Windows PowerShell 回退</span></div>
-        <div class="runtime-row"><span>node</span><b>Electron</b><span>内置</span></div>
-      </div>
+      <div class="download-notes"><span>第一次打开：<b>填模型密钥 → 选麦克风</b></span><span>弹出蓝色提示时点 <b>「更多信息 → 仍要运行」</b></span><span>要用的组件都打包好了，<b>不用另装</b></span><details class="dl-sha"><summary>校验值（SHA-256）</summary><code>89ae45a91f55fe80a412969e36debc9e744539188bd8d537374c5e92bfd238fa</code></details></div>
     </div>
   </section>
 </main>
@@ -612,17 +667,17 @@ footer .close__word { font-size: clamp(56px, 9vw, 128px); margin-top: auto; over
 <footer class="footer closing" id="contact" style="--hm: 1" aria-labelledby="close-h">
   <div class="wrap">
     <div class="closing__cta close--word">
-      <div class="section-head--split"><div><h2 id="close-h">下载 Zero</h2><p class="t-lead">Windows 10/11 x64 · 自带运行环境</p></div><a class="btn btn--primary" href="#download">下载 Zero</a></div>
+      <div class="section-head--split"><div><h2 id="close-h">下载 Zero</h2><p class="t-lead">Windows 10 / 11（64 位）· 免费</p></div><a class="btn btn--primary" href="#download">下载 Zero</a></div>
       <p class="close__word" aria-hidden="true">Zero</p>
     </div>
     <div class="closing__links">
       <div class="grid">
-        <div class="span-4 stack-4"><p class="footer__lede">桌面 AI 智能体：液态 UI 与光学工作台。</p></div>
-        <div class="span-2 footer__col"><h3>产品</h3><ul><li><a href="#product">工作台</a></li><li><a href="#liquid">液态 UI</a></li><li><a href="#optics">光学</a></li><li><a href="#demos">演示</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>资源</h3><ul><li><a href="https://github.com/Alice-P197/Zero" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://github.com/Alice-P197/Zero/releases/latest" target="_blank" rel="noopener">Release</a></li><li><a href="https://github.com/Alice-P197/Zero#readme" target="_blank" rel="noopener">README</a></li><li><a href="https://github.com/Alice-P197/Zero/releases/latest/download/SHA256SUMS.txt">SHA256</a></li></ul></div>
-        <div class="span-4 footer__col"><h3>相关产品</h3><ul><li><a href="https://alice-p197.github.io/BlueSpirit/" target="_blank" rel="noopener">BlueSpirit</a></li></ul></div>
+        <div class="span-4 stack-4"><p class="footer__lede">叫一声 Zero，把电脑上的事做完。</p></div>
+        <div class="span-2 footer__col"><h3>产品</h3><ul><li><a href="#voice">语音</a></li><li><a href="#film">实录</a></li><li><a href="#more">它能做什么</a></li><li><a href="#optics">光学</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>资源</h3><ul><li><a href="https://github.com/Alice-P197/Zero" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://github.com/Alice-P197/Zero/releases/latest" target="_blank" rel="noopener">Release</a></li><li><a href="https://github.com/Alice-P197/Zero#readme" target="_blank" rel="noopener">README</a></li><li><a href="#download">下载</a></li></ul></div>
+        <div class="span-4 footer__col"><h3>相关</h3><ul><li><a href="https://alice-p197.github.io/" target="_blank" rel="noopener">导航站</a></li><li><a href="https://alice-p197.github.io/BlueSpirit/" target="_blank" rel="noopener">蓝灵 BlueSpirit</a></li></ul></div>
       </div>
-      <div class="footer__legal"><span>&copy; 2026 Zero</span></div>
+      <div class="footer__legal"><span>&copy; 2026 小黑喵工作室</span></div>
     </div>
   </div>
 </footer>

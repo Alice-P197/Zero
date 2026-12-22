@@ -389,6 +389,60 @@ function initVideoApps() {
   });
 }
 
+function initFilm() {
+  const root = document.querySelector('[data-film]');
+  const video = document.getElementById('film-video');
+  if (!root || !video) return;
+  const playBig = root.querySelector('[data-film-play]');
+  const nowEl = root.querySelector('[data-film-now]');
+  const curEl = root.querySelector('[data-film-cur]');
+  const buttons = [...document.querySelectorAll('.film-chapters button')];
+  const chapters = buttons.map((btn) => ({
+    t: parseFloat(btn.dataset.t) || 0,
+    label: (btn.firstChild && btn.firstChild.textContent || '').trim(),
+    el: btn,
+  }));
+  const fmt = (s) => {
+    const n = Math.max(0, Math.floor(s));
+    return `${String(Math.floor(n / 60)).padStart(2, '0')}:${String(n % 60).padStart(2, '0')}`;
+  };
+  const update = () => {
+    const t = video.currentTime || 0;
+    curEl.textContent = fmt(t);
+    let active = -1;
+    for (let i = 0; i < chapters.length; i++) if (t + 0.05 >= chapters[i].t) active = i;
+    buttons.forEach((btn, i) => btn.classList.toggle('is-active', i === active));
+    if (active >= 0) nowEl.textContent = chapters[active].label;
+  };
+  const startAt = (t) => {
+    root.classList.add('is-started');
+    video.controls = true;
+    try { video.currentTime = Math.max(0, t); } catch (_) { /* metadata not ready yet */ }
+    const p = video.play();
+    if (p && typeof p.catch === 'function') p.catch(() => {});
+    update();
+  };
+  if (playBig) playBig.addEventListener('click', () => startAt(0));
+  video.addEventListener('click', () => { if (!root.classList.contains('is-started')) startAt(0); });
+  buttons.forEach((btn) => btn.addEventListener('click', () => {
+    const t = parseFloat(btn.dataset.t) || 0;
+    startAt(t === 0 ? 0 : t + 0.05);
+  }));
+  video.addEventListener('timeupdate', update);
+  video.addEventListener('seeked', update);
+  video.addEventListener('play', () => root.classList.add('is-started'));
+  video.addEventListener('ended', () => {
+    root.classList.remove('is-started');
+    video.controls = false;
+    buttons.forEach((btn) => btn.classList.remove('is-active'));
+    nowEl.textContent = '片尾';
+    curEl.textContent = '07:53';
+  });
+  update();
+}
+
+initFilm();
+
 initOptics();
 initMiniOptics();
 initVideoApps();

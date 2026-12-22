@@ -23,3 +23,5 @@ assets/ui/*
 !assets/ui/base.css
 !assets/ui/cards.css
 !assets/ui/ui.js
+
+assets/download/
